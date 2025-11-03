@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniBlog - 分享你的想法</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 强制鲜艳的背景色 -->
+    <style>
+        /* 全局强制样式 */
+        body {
+            background-color: #ffccff !important;
+            background-image: none !important;
+            margin: 0;
+            padding: 0;
+            /* 移除绿色边框 */
+        }
+        /* 确保导航栏半透明，让背景色可见 */
+        .header {
+            background-color: rgba(255, 255, 255, 0.7) !important;
+            backdrop-filter: blur(5px);
+        }
+        /* 确保主要内容区域半透明 */
+        .main {
+            background-color: rgba(255, 255, 255, 0.7) !important;
+            margin-top: 20px !important;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        /* 确保容器不会限制背景显示 */
+        .container {
+            background-color: transparent !important;
+        }
+    </style>
+</head>
+<body style="background-color: #ffccff !important;">
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">MiniBlog</a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html" class="nav-link active">首页</a></li>
+                        <li class="nav-item"><a href="categories.html" class="nav-link">分类</a></li>
+                        <li class="nav-item"><a href="tags.html" class="nav-link">标签</a></li>
+                        <li class="nav-item"><a href="tags.html" class="nav-link">照片墙</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">关于</a></li>
+                        <li class="nav-item"><a href="login.html" class="nav-link login-button"><i class="fas fa-user"></i> 登录</a></li>
+                    </ul>
+                </nav>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索文章...">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </div>
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <span class="logo">MiniBlog</span>
+                <button class="close-menu-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <ul class="mobile-nav-list">
+                <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">首页</a></li>
+                <li class="mobile-nav-item"><a href="categories.html" class="mobile-nav-link">分类</a></li>
+                <li class="mobile-nav-item"><a href="tags.html" class="mobile-nav-link">标签</a></li>
+                <li class="mobile-nav-item"><a href="tags.html" class="mobile-nav-link">照片墙</a></li>
+                <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">关于</a></li>
+                <li class="mobile-nav-item"><a href="login.html" class="mobile-nav-link mobile-login-button"><i class="fas fa-user"></i> 登录</a></li>
+            </ul>
+            <div class="mobile-search-box">
+                <input type="text" placeholder="搜索文章...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主要内容 -->
+    <main class="main">
+        <div class="container">
+            <div class="content-wrapper">
+                <!-- 文章列表 -->
+                <div class="article-list">
+                    <!-- 置顶文章 -->
+                    <article class="article featured">
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="category"><a href="category-tech.html">科技</a></span>
+                                <span class="date">2023-10-15</span>
+                            </div>
+                            <h2 class="article-title"><a href="article1.html">人工智能如何改变我们的生活和工作方式</a></h2>
+                            <p class="article-excerpt">随着人工智能技术的快速发展，我们的生活和工作方式正在发生翻天覆地的变化。从智能助手到自动驾驶汽车，从医疗诊断到个性化推荐，AI已经深入到我们生活的方方面面。本文将探讨AI技术的最新进展以及它对未来的影响。</p>
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <img src="assets/images/author-avatar.svg" alt="作者头像" class="author-avatar">
+                                    <div class="author-details">
+                                        <span class="author-name">张明</span>
+                                        <span class="author-bio">科技爱好者 | AI研究者</span>
+                                    </div>
+                                </div>
+                                <div class="article-stats">
+                                    <span><i class="far fa-eye"></i> 1.2k</span>
+                                    <span><i class="far fa-comment"></i> 45</span>
+                                    <span><i class="far fa-heart"></i> 236</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="article-image">
+                            <img src="assets/images/ai-article.svg" alt="人工智能" loading="lazy">
+                        </div>
+                    </article>
+
+                    <!-- 普通文章 -->
+                    <article class="article">
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="category"><a href="category-tech.html">生活方式</a></span>
+                                <span class="date">2023-10-12</span>
+                            </div>
+                            <h2 class="article-title"><a href="article1.html">数字极简主义：如何在信息爆炸时代保持专注</a></h2>
+                            <p class="article-excerpt">在当今这个信息过载的时代，我们每天都被无数的通知、消息和内容所包围。数字极简主义提供了一种方法，帮助我们重新掌控自己的注意力，减少数字工具对我们生活的负面影响，从而提高生活质量和工作效率。</p>
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <img src="assets/images/author-avatar2.svg" alt="作者头像" class="author-avatar">
+                                    <div class="author-details">
+                                        <span class="author-name">李华</span>
+                                        <span class="author-bio">生活方式博主</span>
+                                    </div>
+                                </div>
+                                <div class="article-stats">
+                                    <span><i class="far fa-eye"></i> 986</span>
+                                    <span><i class="far fa-comment"></i> 32</span>
+                                    <span><i class="far fa-heart"></i> 187</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="article-image">
+                            <img src="assets/images/minimalism-article.svg" alt="数字极简主义" loading="lazy">
+                        </div>
+                    </article>
+
+                    <article class="article">
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="category"><a href="category-tech.html">财经</a></span>
+                                <span class="date">2023-10-09</span>
+                            </div>
+                            <h2 class="article-title"><a href="article1.html">年轻人的投资理财指南：如何开始你的财务自由之旅</a></h2>
+                            <p class="article-excerpt">对于刚刚踏入社会的年轻人来说，投资理财似乎是一件遥不可及的事情。但实际上，越早开始规划自己的财务，就能越早实现财务自由。本文将为年轻人提供一些实用的投资理财建议，帮助他们建立健康的财务习惯。</p>
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <img src="assets/images/author-avatar3.svg" alt="作者头像" class="author-avatar">
+                                    <div class="author-details">
+                                        <span class="author-name">王强</span>
+                                        <span class="author-bio">财务顾问 | 投资专家</span>
+                                    </div>
+                                </div>
+                                <div class="article-stats">
+                                    <span><i class="far fa-eye"></i> 1.5k</span>
+                                    <span><i class="far fa-comment"></i> 56</span>
+                                    <span><i class="far fa-heart"></i> 278</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="article-image">
+                            <img src="assets/images/finance-article.svg" alt="投资理财" loading="lazy">
+                        </div>
+                    </article>
+
+                    <article class="article">
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="category"><a href="category-tech.html">健康</a></span>
+                                <span class="date">2023-10-05</span>
+                            </div>
+                            <h2 class="article-title"><a href="article1.html">工作与生活的平衡：远程工作时代的健康生活方式</a></h2>
+                            <p class="article-excerpt">随着远程工作的普及，越来越多的人发现自己难以区分工作和生活的界限。本文将探讨如何在远程工作环境中保持健康的生活方式，建立良好的工作习惯，避免工作倦怠，同时享受远程工作带来的灵活性。</p>
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <img src="assets/images/author-avatar4.svg" alt="作者头像" class="author-avatar">
+                                    <div class="author-details">
+                                        <span class="author-name">陈静</span>
+                                        <span class="author-bio">健康生活顾问</span>
+                                    </div>
+                                </div>
+                                <div class="article-stats">
+                                    <span><i class="far fa-eye"></i> 1.1k</span>
+                                    <span><i class="far fa-comment"></i> 41</span>
+                                    <span><i class="far fa-heart"></i> 212</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="article-image">
+                            <img src="assets/images/work-life-balance.svg" alt="工作生活平衡" loading="lazy">
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 侧边栏 -->
+                <aside class="sidebar">
+                    <!-- 搜索框 -->
+                    <div class="sidebar-section search">
+                        <h3 class="sidebar-title">搜索</h3>
+                        <form class="search-form">
+                            <input type="text" placeholder="搜索文章...">
+                            <button type="submit"><i class="fas fa-search"></i></button>
+                        </form>
+                    </div>
+
+                    <!-- 热门分类 -->
+                    <div class="sidebar-section categories">
+                        <h3 class="sidebar-title">热门分类</h3>
+                        <ul class="category-list">
+                            <li class="category-item"><a href="category-tech.html">科技 <span>42</span></a></li>
+                            <li class="category-item"><a href="category-tech.html">生活方式 <span>35</span></a></li>
+                            <li class="category-item"><a href="category-tech.html">财经 <span>28</span></a></li>
+                            <li class="category-item"><a href="category-tech.html">健康 <span>24</span></a></li>
+                            <li class="category-item"><a href="category-tech.html">旅行 <span>19</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- 热门文章 -->
+                    <div class="sidebar-section popular-posts">
+                        <h3 class="sidebar-title">热门文章</h3>
+                        <ul class="popular-posts-list">
+                            <li class="popular-post-item">
+                                <a href="article1.html" class="popular-post-link">
+                                    <img src="assets/images/ai-article-small.svg" alt="人工智能" class="popular-post-image">
+                                    <div class="popular-post-info">
+                                        <h4 class="popular-post-title">人工智能如何改变我们的生活和工作方式</h4>
+                                        <span class="popular-post-date">2023-10-15</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="popular-post-item">
+                                <a href="article1.html" class="popular-post-link">
+                                    <img src="assets/images/finance-article-small.svg" alt="投资理财" class="popular-post-image">
+                                    <div class="popular-post-info">
+                                        <h4 class="popular-post-title">年轻人的投资理财指南</h4>
+                                        <span class="popular-post-date">2023-10-09</span>
+                                    </div>
+                                </a>
+                            </li>
+                            <li class="popular-post-item">
+                                <a href="article1.html" class="popular-post-link">
+                                    <img src="assets/images/tech-trends-small.svg" alt="科技趋势" class="popular-post-image">
+                                    <div class="popular-post-info">
+                                        <h4 class="popular-post-title">2023年值得关注的十大科技趋势</h4>
+                                        <span class="popular-post-date">2023-10-01</span>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 标签云 -->
+                    <div class="sidebar-section tags">
+                        <h3 class="sidebar-title">标签云</h3>
+                        <div class="tag-cloud">
+                            <a href="tag-ai.html">人工智能</a>
+                            <a href="tag-ai.html">投资</a>
+                            <a href="tag-ai.html">健康</a>
+                            <a href="tag-ai.html">科技</a>
+                            <a href="tag-ai.html">生活方式</a>
+                            <a href="tag-ai.html">远程工作</a>
+                            <a href="tag-ai.html">生产力</a>
+                            <a href="tag-ai.html">旅行</a>
+                            <a href="tag-ai.html">数字</a>
+                            <a href="tag-ai.html">极简主义</a>
+                        </div>
+                    </div>
+
+                    <!-- 订阅 -->
+                    <div class="sidebar-section subscribe">
+                        <h3 class="sidebar-title">订阅更新</h3>
+                        <p class="subscribe-text">订阅我们的邮件列表，获取最新文章和更新。</p>
+                        <form class="subscribe-form">
+                            <input type="email" placeholder="你的邮箱地址" required>
+                            <button type="submit">订阅</button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- 分页 -->
+    <div class="pagination">
+        <div class="container">
+            <div class="pagination-links">
+                <a href="#" class="pagination-link prev disabled">上一页</a>
+                <a href="#" class="pagination-link active">1</a>
+                <a href="#" class="pagination-link">2</a>
+                <a href="#" class="pagination-link">3</a>
+                <span class="pagination-ellipsis">...</span>
+                <a href="#" class="pagination-link">10</a>
+                <a href="#" class="pagination-link next">下一页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">MiniBlog</div>
+                    <p class="footer-description">分享想法，连接世界。MiniBlog致力于为读者提供高质量的内容和有价值的见解。</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">快速链接</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="categories.html">分类</a></li>
+                        <li><a href="tags.html">标签</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="contact.html">联系方式</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">热门分类</h4>
+                    <ul class="footer-links">
+                        <li><a href="category-tech.html">科技</a></li>
+                        <li><a href="category-tech.html">生活方式</a></li>
+                        <li><a href="category-tech.html">财经</a></li>
+                        <li><a href="category-tech.html">健康</a></li>
+                        <li><a href="category-tech.html">旅行</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">联系我们</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope"></i> contact@miniblog.com</li>
+                        <li><i class="fas fa-phone"></i> +86 123 4567 8910</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 北京市朝阳区科技园A座</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2023 MiniBlog. 保留所有权利。</p>
+                <div class="footer-terms">
+                    <a href="about.html">使用条款</a>
+                    <a href="about.html">隐私政策</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+    
+    <!-- 用户状态检查脚本 -->
+    <script>
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查用户是否已登录
+            function checkUserLoginStatus() {
+                // 尝试从localStorage获取用户信息
+                let user = localStorage.getItem('user');
+                
+                // 如果localStorage中没有，则从sessionStorage获取
+                if (!user) {
+                    user = sessionStorage.getItem('user');
+                }
+                
+                // 如果用户已登录
+                if (user) {
+                    try {
+                        user = JSON.parse(user);
+                        updateNavBarForLoggedInUser(user);
+                    } catch (e) {
+                        console.error('解析用户数据失败:', e);
+                        // 清除损坏的数据
+                        localStorage.removeItem('user');
+                        sessionStorage.removeItem('user');
+                    }
+                }
+            }
+            
+            // 更新导航栏以显示登录用户信息
+            function updateNavBarForLoggedInUser(user) {
+                // 更新桌面端导航栏
+                const desktopLoginButton = document.querySelector('.nav-list .login-button');
+                if (desktopLoginButton) {
+                    // 创建用户信息下拉菜单
+                    const userMenu = document.createElement('div');
+                    userMenu.className = 'user-menu';
+                    userMenu.innerHTML = `
+                        <a href="#" class="user-menu-link" id="userProfileLink"><i class="fas fa-user-circle"></i> ${user.username}</a>
+                        <div class="user-dropdown-content">
+                            <a href="#" id="userDashboardLink"><i class="fas fa-tachometer-alt"></i> 个人中心</a>
+                            <a href="#" id="userSettingsLink"><i class="fas fa-cog"></i> 设置</a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> 退出登录</a>
+                        </div>
+                    `;
+                    
+                    // 替换登录按钮为用户菜单
+                    desktopLoginButton.parentNode.replaceChild(userMenu, desktopLoginButton);
+                }
+                
+                // 更新移动端导航栏
+                const mobileLoginButton = document.querySelector('.mobile-nav-list .mobile-login-button');
+                if (mobileLoginButton) {
+                    // 直接修改文本为用户名
+                    mobileLoginButton.innerHTML = `<i class="fas fa-user-circle"></i> ${user.username}`;
+                    mobileLoginButton.setAttribute('id', 'mobileUserMenu');
+                }
+                
+                // 添加退出登录事件监听
+                document.getElementById('logoutLink')?.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    logout();
+                });
+                
+                // 添加移动端用户菜单点击事件
+                document.getElementById('mobileUserMenu')?.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showMobileUserMenu();
+                });
+            }
+            
+            // 退出登录函数
+            function logout() {
+                // 清除用户数据
+                localStorage.removeItem('user');
+                sessionStorage.removeItem('user');
+                
+                // 可选：通知后端用户已退出
+                fetch('api/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                }).catch(error => console.error('退出登录错误:', error));
+                
+                // 刷新页面以重置导航栏
+                window.location.reload();
+            }
+            
+            // 显示移动端用户菜单
+            function showMobileUserMenu() {
+                // 创建并显示移动端用户菜单
+                const mobileUserMenu = document.createElement('div');
+                mobileUserMenu.className = 'mobile-user-menu';
+                mobileUserMenu.innerHTML = `
+                    <div class="mobile-user-menu-content">
+                        <div class="mobile-user-menu-header">
+                            <span>用户菜单</span>
+                            <button class="close-user-menu-btn"><i class="fas fa-times"></i></button>
+                        </div>
+                        <ul class="mobile-user-menu-list">
+                            <li><a href="#"><i class="fas fa-tachometer-alt"></i> 个人中心</a></li>
+                            <li><a href="#"><i class="fas fa-cog"></i> 设置</a></li>
+                            <li class="divider"></li>
+                            <li><a href="#" id="mobileLogoutLink"><i class="fas fa-sign-out-alt"></i> 退出登录</a></li>
+                        </ul>
+                    </div>
+                `;
+                
+                document.body.appendChild(mobileUserMenu);
+                
+                // 添加关闭和退出登录事件
+                document.querySelector('.close-user-menu-btn').addEventListener('click', function() {
+                    document.body.removeChild(mobileUserMenu);
+                });
+                
+                document.getElementById('mobileLogoutLink').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    logout();
+                });
+            }
+            
+            // 调用检查函数
+            checkUserLoginStatus();
+        });
+    </script>
+</body>
+</html>

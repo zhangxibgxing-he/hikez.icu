@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【已修改】标签页面 - 请检查浏览器标签栏</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 标签页面特定样式 */
+        .tags-page {
+            padding: 40px 0;
+        }
+        
+        /* 响应式图片样式 */
+        .responsive-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-item:hover .responsive-img {
+            transform: scale(1.05);
+        }
+        
+        /* 图片墙响应式布局优化 */
+        @media (max-width: 768px) {
+            .image-gallery {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .image-gallery {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* 图片上传墙样式 */
+        .upload-image-wall {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .upload-wall-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .upload-wall-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .upload-wall-description {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .upload-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .upload-box {
+            border: 2px dashed var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background-color: var(--light-gray);
+        }
+
+        .upload-box:hover,
+        .upload-box.drag-over {
+            border-color: var(--primary-color);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .upload-button {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary-color);
+        }
+
+        .upload-button i {
+            font-size: 3rem;
+            color: var(--primary-color);
+        }
+
+        .upload-button p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .upload-button small {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            min-height: 200px;
+        }
+
+        .gallery-empty {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            color: var(--text-light);
+            border: 2px dashed var(--border-color);
+            border-radius: var(--border-radius);
+        }
+
+        .gallery-empty i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            aspect-ratio: 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-item-actions {
+            opacity: 1;
+        }
+
+        .gallery-item-delete {
+            background-color: rgba(255, 59, 48, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .gallery-item-delete:hover {
+            background-color: rgba(255, 59, 48, 1);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .upload-image-wall {
+                padding: 20px;
+            }
+
+            .upload-box {
+                padding: 30px 20px;
+            }
+
+            .image-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .page-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 标签云样式 */
+        .tag-cloud {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tag-cloud::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+        }
+
+        .tag-cloud-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .tag-cloud-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .tag-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            padding: 20px;
+            min-height: 200px;
+            transition: all 0.3s ease;
+        }
+
+        /* 标签大小根据权重变化 */
+        .tag-item {
+            background-color: var(--light-gray);
+            color: var(--secondary-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 标签大小权重 */
+        .tag-item.size-xs {
+            font-size: 0.8rem;
+            padding: 6px 12px;
+        }
+
+        .tag-item.size-sm {
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+
+        .tag-item.size-md {
+            font-size: 1rem;
+            padding: 10px 18px;
+        }
+
+        .tag-item.size-lg {
+            font-size: 1.15rem;
+            padding: 12px 22px;
+        }
+
+        .tag-item.size-xl {
+            font-size: 1.3rem;
+            padding: 14px 26px;
+            font-weight: 600;
+        }
+
+        /* 悬停效果 */
+        .tag-item:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color-dark);
+            z-index: 10;
+        }
+
+        /* 点击效果 */
+        .tag-item.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 123, 255, 0.4);
+        }
+
+        .tag-count {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            font-size: 0.85rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            min-width: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .tag-item:not(.active) .tag-count {
+            background-color: var(--border-color);
+            color: var(--text-lighter);
+        }
+
+        .tag-item:hover .tag-count {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* 标签云控制器 */
+        .tag-cloud-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .cloud-control-btn {
+            background-color: var(--light-gray);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cloud-control-btn:hover {
+            background-color: var(--primary-color-light);
+            color: var(--primary-color);
+        }
+
+        .cloud-control-btn.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* 搜索框样式 */
+        .tag-search {
+            margin-bottom: 30px;
+        }
+
+        .tag-search-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .tag-search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        /* 空状态提示 */
+        .no-tags-message {
+            display: none;
+            padding: 40px;
+            color: var(--text-lighter);
+            font-size: 1.1rem;
+        }
+
+        /* 标签加载动画 */
+        @keyframes tagFloat {
+            0% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-5px) rotate(1deg); }
+            100% { transform: translateY(0) rotate(0); }
+        }
+
+        .tag-item {
+            animation: tagFloat 3s ease-in-out infinite;
+        }
+
+        .tag-item:nth-child(odd) {
+            animation-delay: 0.5s;
+        }
+
+        .tag-item:nth-child(3n) {
+            animation-delay: 1s;
+        }
+
+        .tag-item:nth-child(5n) {
+            animation-delay: 1.5s;
+        }
+
+        /* 标签列表样式 */
+        .tags-list {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .tags-list-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .tags-list-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .tags-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .tag-group {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+        }
+
+        .tag-group:last-child {
+            border-bottom: none;
+        }
+
+        .tag-group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .tag-group-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tag-group-count {
+            color: var(--text-lighter);
+            font-size: 0.9rem;
+        }
+
+        .tag-group-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-group-item {
+            background-color: var(--light-gray);
+            color: var(--secondary-color);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tag-group-item:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* 热门标签样式 */
+        .popular-tags {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .popular-tags-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .popular-tags-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .popular-tags-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .popular-tag-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .popular-tag-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            background-color: var(--white);
+        }
+
+        .popular-tag-rank {
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .popular-tag-rank:nth-child(-n+3) {
+            background-color: var(--primary-color);
+        }
+
+        .popular-tag-rank:nth-child(n+4) {
+            background-color: var(--text-lighter);
+        }
+
+        .popular-tag-info h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .popular-tag-info p {
+            color: var(--text-lighter);
+            font-size: 0.85rem;
+        }
+
+        /* 标签文章预览 */
+        .tag-articles {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .tag-articles-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .tag-articles-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tag-articles-count {
+            background-color: var(--light-gray);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-lighter);
+        }
+
+        .tag-articles-list .article {
+            border-bottom: 1px solid var(--border-color);
+            padding: 30px 0;
+            margin-bottom: 0;
+            border-radius: 0;
+            box-shadow: none;
+            background: none;
+        }
+
+        .tag-articles-list .article:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .tag-articles-list .article:hover {
+            transform: none;
+        }
+
+        .tag-articles-list .article:hover .article-image img {
+            transform: scale(1.05);
+        }
+
+        .tag-articles-list .article-content {
+            padding: 0;
+        }
+
+        .tag-pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        /* 标签统计卡片 */
+        .tags-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .tag-stat-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .tag-stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .tag-stat-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+
+        .tag-stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .tag-stat-title {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* 标签图片墙样式 */
+        .tags-image-wall {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .tags-image-wall-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .tags-image-wall-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .image-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .image-item {
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .image-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .image-container {
+            padding: 15px;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .image-item:hover .image-container img {
+            transform: scale(1.05);
+        }
+
+        .image-caption {
+            padding: 10px 15px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            font-weight: 500;
+            background-color: var(--white);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* 标签图片分页控件 */
+        .tags-image-pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 2rem;
+        }
+
+        .image-page-btn {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--white);
+            color: var(--secondary-color);
+            cursor: pointer;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .image-page-btn:hover:not(.active) {
+            background-color: var(--primary-color-light);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .image-page-btn.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        /* 图片模态框 */
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 9999;
+            overflow: auto;
+        }
+
+        .modal-content {
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            margin: 5% auto;
+        }
+
+        .modal-caption {
+            color: var(--white);
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: var(--white);
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover, .modal-close:focus {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .tag-cloud,
+            .tags-list,
+            .popular-tags,
+            .tag-articles,
+            .tags-image-wall {
+                padding: 30px;
+            }
+
+            .tags-group {
+                grid-template-columns: 1fr;
+            }
+
+            .popular-tags-list {
+                grid-template-columns: 1fr;
+            }
+
+            .image-wall {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .tags-page {
+                padding: 30px 0;
+            }
+
+            .page-header {
+                margin-bottom: 40px;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .page-subtitle {
+                font-size: 1rem;
+            }
+
+            .tag-cloud,
+            .tags-list,
+            .popular-tags,
+            .tag-articles {
+                padding: 20px;
+            }
+
+            .tag-items {
+                gap: 10px;
+            }
+
+            .tag-item {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+
+            .tags-stats {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .tag-articles-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .tag-articles-title {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 1.6rem;
+            }
+
+            .tag-cloud-title,
+            .tags-list-title,
+            .popular-tags-title {
+                font-size: 1.5rem;
+            }
+
+            .tag-stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">MiniBlog</a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html" class="nav-link">首页</a></li>
+                        <li class="nav-item"><a href="categories.html" class="nav-link">分类</a></li>
+                        <li class="nav-item"><a href="tags.html" class="nav-link active">标签</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">关于</a></li>
+                        <li class="nav-item"><a href="login.html" class="nav-link login-button"><i class="fas fa-user"></i> 登录</a></li>
+                    </ul>
+                </nav>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索文章...">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </div>
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <span class="logo">MiniBlog</span>
+                <button class="close-menu-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <ul class="mobile-nav-list">
+                <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">首页</a></li>
+                <li class="mobile-nav-item"><a href="categories.html" class="mobile-nav-link">分类</a></li>
+                <li class="mobile-nav-item"><a href="tags.html" class="mobile-nav-link">标签</a></li>
+                <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">关于</a></li>
+                <li class="mobile-nav-item"><a href="login.html" class="mobile-nav-link mobile-login-button"><i class="fas fa-user"></i> 登录</a></li>
+            </ul>
+            <div class="mobile-search-box">
+                <input type="text" placeholder="搜索文章...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主要内容 -->
+    <main class="main">
+        <div class="container">
+            <!-- 页面标题 -->
+            <div class="page-header">
+                <h1 class="page-title">文章标签</h1>
+                <p class="page-subtitle">探索和发现各种文章标签，找到您感兴趣的内容</p>
+            </div>
+
+            <!-- 可上传图片墙 -->
+            <!-- 可上传图片墙 -->
+            <div class="upload-image-wall">
+                <div class="upload-wall-header">
+                    <h2 class="upload-wall-title">图片上传墙</h2>
+                    <p class="upload-wall-description">上传并展示您喜爱的图片，创建个性化图片墙</p>
+                </div>
+                
+                <!-- 图片上传区域 -->
+                <div class="upload-container">
+                    <div class="upload-box">
+                        <input type="file" id="imageUpload" accept="image/*" multiple style="display: none;">
+                        <label for="imageUpload" class="upload-button">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>点击或拖拽图片到此处上传</p>
+                            <small>支持 JPG, PNG, GIF 格式</small>
+                        </label>
+                    </div>
+                    
+                    <!-- 已上传图片展示区域 -->
+                    <div id="imageGallery" class="image-gallery">
+                        <!-- 空状态提示 -->
+                        <div class="empty-state" style="display: none;">
+                            <i class="fas fa-images"></i>
+                            <p>暂无上传的图片</p>
+                        </div>
+                        
+                        <!-- 预设的示例图片 -->
+                        <div class="image-item show">
+                            <img src="assets/images/ai-article.svg" alt="人工智能文章" class="responsive-img">
+                            <div class="image-overlay">
+                                <button class="delete-button" data-id="1">×</button>
+                            </div>
+                        </div>
+                        <div class="image-item show">
+                            <img src="assets/images/tech-trends.svg" alt="科技趋势" class="responsive-img">
+                            <div class="image-overlay">
+                                <button class="delete-button" data-id="2">×</button>
+                            </div>
+                        </div>
+                        <div class="image-item show">
+                            <img src="assets/images/finance-article.svg" alt="金融文章" class="responsive-img">
+                            <div class="image-overlay">
+                                <button class="delete-button" data-id="3">×</button>
+                            </div>
+                        </div>
+                        <div class="image-item show">
+                            <img src="assets/images/minimalism-article.svg" alt="极简主义文章" class="responsive-img">
+                            <div class="image-overlay">
+                                <button class="delete-button" data-id="4">×</button>
+                            </div>
+                        </div>
+                        <div class="image-item show">
+                            <img src="assets/images/work-life-balance.svg" alt="工作生活平衡" class="responsive-img">
+                            <div class="image-overlay">
+                                <button class="delete-button" data-id="5">×</button>
+                            </div>
+                        </div>
+                        <div class="image-item show">
+                            <img src="assets/images/health-category.svg" alt="健康分类" class="responsive-img">
+                            <div class="image-overlay">
+                                <button class="delete-button" data-id="6">×</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标签统计 -->
+            <div class="tags-stats">
+                <div class="tag-stat-card">
+                    <div class="tag-stat-icon"><i class="fas fa-tags"></i></div>
+                    <div class="tag-stat-number">142</div>
+                    <div class="tag-stat-title">总标签数</div>
+                </div>
+                <div class="tag-stat-card">
+                    <div class="tag-stat-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="tag-stat-number">356</div>
+                    <div class="tag-stat-title">文章总数</div>
+                </div>
+                <div class="tag-stat-card">
+                    <div class="tag-stat-icon"><i class="fas fa-fire"></i></div>
+                    <div class="tag-stat-number">24</div>
+                    <div class="tag-stat-title">热门标签</div>
+                </div>
+                <div class="tag-stat-card">
+                    <div class="tag-stat-icon"><i class="fas fa-eye"></i></div>
+                    <div class="tag-stat-number">124K</div>
+                    <div class="tag-stat-title">总浏览量</div>
+                </div>
+            </div>
+
+
+
+            <!-- 标签云 -->
+            <div class="tag-cloud">
+                <h2 class="tag-cloud-title">标签云</h2>
+                
+                <!-- 标签搜索框 -->
+                <div class="tag-search">
+                    <input type="text" id="tagSearchInput" class="tag-search-input" placeholder="搜索标签..." />
+                </div>
+                
+                <!-- 标签云控制器 -->
+                <div class="tag-cloud-controls">
+                    <button class="cloud-control-btn active" data-filter="all">全部</button>
+                    <button class="cloud-control-btn" data-filter="popular">热门</button>
+                    <button class="cloud-control-btn" data-filter="recent">最新</button>
+                </div>
+                
+                <!-- 标签容器 -->
+                <div class="tag-items" id="tagCloudContainer">
+                    <!-- 标签将通过JavaScript动态生成 -->
+                </div>
+                
+                <!-- 空状态提示 -->
+                <div class="no-tags-message" id="noTagsMessage">
+                    <i class="fas fa-tags"></i> 没有找到匹配的标签
+                </div>
+            </div>
+
+            <!-- 热门标签 -->
+            <div class="popular-tags">
+                <h2 class="popular-tags-title">热门标签</h2>
+                <div class="popular-tags-list">
+                    <div class="popular-tag-item">
+                        <div class="popular-tag-rank">1</div>
+                        <div class="popular-tag-info">
+                            <h4>人工智能</h4>
+                            <p>42 篇文章 · 15.3K 浏览</p>
+                        </div>
+                    </div>
+                    <div class="popular-tag-item">
+                        <div class="popular-tag-rank">2</div>
+                        <div class="popular-tag-info">
+                            <h4>生活方式</h4>
+                            <p>38 篇文章 · 12.8K 浏览</p>
+                        </div>
+                    </div>
+                    <div class="popular-tag-item">
+                        <div class="popular-tag-rank">3</div>
+                        <div class="popular-tag-info">
+                            <h4>健康</h4>
+                            <p>32 篇文章 · 10.5K 浏览</p>
+                        </div>
+                    </div>
+                    <div class="popular-tag-item">
+                        <div class="popular-tag-rank">4</div>
+                        <div class="popular-tag-info">
+                            <h4>理财</h4>
+                            <p>29 篇文章 · 9.7K 浏览</p>
+                        </div>
+                    </div>
+                    <div class="popular-tag-item">
+                        <div class="popular-tag-rank">5</div>
+                        <div class="popular-tag-info">
+                            <h4>旅行</h4>
+                            <p>25 篇文章 · 8.6K 浏览</p>
+                        </div>
+                    </div>
+                    <div class="popular-tag-item">
+                        <div class="popular-tag-rank">6</div>
+                        <div class="popular-tag-info">
+                            <h4>编程</h4>
+                            <p>23 篇文章 · 7.9K 浏览</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标签SVG图库 -->
+            <div style="margin: 30px 0; background-color: #f9f9f9; border-radius: 8px; padding: 25px; border: 1px solid #eaeaea;">
+                <h3 style="color: #333; margin-bottom: 20px; font-size: 1.3rem; font-weight: 600;">标签图库</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px;">
+                    <!-- 人工智能标签 -->
+                    <div style="text-align: center; padding: 15px; background: white; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="120" height="120" fill="#f0f4ff" rx="20"/>
+                            <circle cx="60" cy="50" r="30" fill="#6c63ff" opacity="0.8"/>
+                            <path d="M45 45 L55 55 M65 45 L55 55" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M45 65 Q60 75 75 65" stroke="white" stroke-width="3" fill="none"/>
+                        </svg>
+                        <p style="margin-top: 10px; color: #555; font-size: 0.9rem;">人工智能</p>
+                    </div>
+                    
+                    <!-- 科技标签 -->
+                    <div style="text-align: center; padding: 15px; background: white; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="120" height="120" fill="#fff4e6" rx="20"/>
+                            <rect x="30" y="40" width="60" height="40" fill="#ff7e00" opacity="0.8" rx="5"/>
+                            <rect x="40" y="30" width="15" height="15" fill="#ff7e00" opacity="0.8" rx="3"/>
+                            <rect x="65" y="30" width="15" height="15" fill="#ff7e00" opacity="0.8" rx="3"/>
+                        </svg>
+                        <p style="margin-top: 10px; color: #555; font-size: 0.9rem;">科技</p>
+                    </div>
+                    
+                    <!-- 健康标签 -->
+                    <div style="text-align: center; padding: 15px; background: white; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="120" height="120" fill="#e6f9f0" rx="20"/>
+                            <circle cx="60" cy="55" r="25" fill="#00c853" opacity="0.2"/>
+                            <path d="M60 30 L70 55 L60 80 L50 55 Z" fill="#00c853" opacity="0.8"/>
+                        </svg>
+                        <p style="margin-top: 10px; color: #555; font-size: 0.9rem;">健康</p>
+                    </div>
+                    
+                    <!-- 旅行标签 -->
+                    <div style="text-align: center; padding: 15px; background: white; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="120" height="120" fill="#f0f9ff" rx="20"/>
+                            <path d="M40 70 L40 50 L80 50 L80 70 Z" fill="#0097e6" opacity="0.8"/>
+                            <circle cx="60" cy="60" r="15" fill="white"/>
+                            <path d="M50 60 L55 65 L65 55" stroke="#0097e6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <p style="margin-top: 10px; color: #555; font-size: 0.9rem;">旅行</p>
+                    </div>
+                    
+                    <!-- 生活方式标签 -->
+                    <div style="text-align: center; padding: 15px; background: white; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="120" height="120" fill="#fff0f9" rx="20"/>
+                            <circle cx="60" cy="45" r="15" fill="#ff4081" opacity="0.8"/>
+                            <path d="M30 90 Q60 70 90 90" fill="#ff4081" opacity="0.8"/>
+                        </svg>
+                        <p style="margin-top: 10px; color: #555; font-size: 0.9rem;">生活方式</p>
+                    </div>
+                    
+                    <!-- 金融标签 -->
+                    <div style="text-align: center; padding: 15px; background: white; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                        <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="120" height="120" fill="#f3e5f5" rx="20"/>
+                            <rect x="35" y="35" width="50" height="50" fill="#9c27b0" opacity="0.8"/>
+                            <text x="60" y="65" font-family="Arial" font-size="24" font-weight="bold" text-anchor="middle" dominant-baseline="middle" fill="white">¥</text>
+                        </svg>
+                        <p style="margin-top: 10px; color: #555; font-size: 0.9rem;">金融</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标签列表 -->
+            <div class="tags-list">
+                <h2 class="tags-list-title">标签列表</h2>
+                <div class="tags-group">
+                    <div class="tag-group">
+                        <div class="tag-group-header">
+                            <span class="tag-group-name">A</span>
+                            <span class="tag-group-count">4 个标签</span>
+                        </div>
+                        <div class="tag-group-items">
+                            <a href="#" class="tag-group-item">AI <span class="tag-count">42</span></a>
+                            <a href="#" class="tag-group-item">Android <span class="tag-count">8</span></a>
+                            <a href="#" class="tag-group-item">安全 <span class="tag-count">7</span></a>
+                            <a href="#" class="tag-group-item">爱情 <span class="tag-count">6</span></a>
+                        </div>
+                    </div>
+                    <div class="tag-group">
+                        <div class="tag-group-header">
+                            <span class="tag-group-name">B</span>
+                            <span class="tag-group-count">3 个标签</span>
+                        </div>
+                        <div class="tag-group-items">
+                            <a href="#" class="tag-group-item">编程 <span class="tag-count">23</span></a>
+                            <span class="tag-group-item">博客 <span class="tag-count">9</span></span>
+                            <span class="tag-group-item">办公 <span class="tag-count">5</span></span>
+                        </div>
+                    </div>
+                    <div class="tag-group">
+                        <div class="tag-group-header">
+                            <span class="tag-group-name">C</span>
+                            <span class="tag-group-count">5 个标签</span>
+                        </div>
+                        <div class="tag-group-items">
+                            <span class="tag-group-item">创业 <span class="tag-count">19</span></span>
+                            <span class="tag-group-item">成长 <span class="tag-count">12</span></span>
+                            <span class="tag-group-item">产品 <span class="tag-count">10</span></span>
+                            <span class="tag-group-item">财务 <span class="tag-count">8</span></span>
+                            <span class="tag-group-item">创意 <span class="tag-count">6</span></span>
+                        </div>
+                    </div>
+                    <div class="tag-group">
+                        <div class="tag-group-header">
+                            <span class="tag-group-name">D</span>
+                            <span class="tag-group-count">4 个标签</span>
+                        </div>
+                        <div class="tag-group-items">
+                            <span class="tag-group-item">大数据 <span class="tag-count">14</span></span>
+                            <span class="tag-group-item">设计 <span class="tag-count">21</span></span>
+                            <span class="tag-group-item">电影 <span class="tag-count">7</span></span>
+                            <span class="tag-group-item">电商 <span class="tag-count">6</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 标签文章预览 -->
+            <div class="tag-articles">
+                <div class="tag-articles-header">
+                    <h3 class="tag-articles-title">
+                        <span class="tag"><a href="#">人工智能</a></span>
+                        <span class="tag-articles-count">42 篇文章</span>
+                    </h3>
+                    <a href="#" class="category-link">查看全部 <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="tag-articles-list">
+                    <article class="article">
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="date">2023-10-15</span>
+                            </div>
+                            <h2 class="article-title"><a href="article1.html">人工智能如何改变我们的生活和工作方式</a></h2>
+                            <p class="article-excerpt">随着人工智能技术的快速发展，我们的生活和工作方式正在发生翻天覆地的变化。从智能助手到自动驾驶汽车，从医疗诊断到个性化推荐，AI已经深入到我们生活的方方面面。</p>
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <img src="assets/images/author-avatar.svg" alt="作者头像" class="author-avatar">
+                                    <div class="author-details">
+                                        <span class="author-name">张明</span>
+                                    </div>
+                                </div>
+                                <div class="article-stats">
+                                    <span><i class="far fa-eye"></i> 1.2k</span>
+                                    <span><i class="far fa-comment"></i> 45</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="article-image">
+                            <img src="assets/images/ai-article.svg" alt="人工智能" loading="lazy">
+                        </div>
+                    </article>
+                    <article class="article">
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="date">2023-10-01</span>
+                            </div>
+                            <h2 class="article-title"><a href="article5.html">2023年值得关注的十大科技趋势</a></h2>
+                            <p class="article-excerpt">探索2023年将对我们生活和工作产生重大影响的十大科技趋势，从人工智能到量子计算，从元宇宙到可持续能源。了解这些趋势将帮助您更好地适应未来的变化。</p>
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <img src="assets/images/author-avatar5.svg" alt="作者头像" class="author-avatar">
+                                    <div class="author-details">
+                                        <span class="author-name">刘科技</span>
+                                    </div>
+                                </div>
+                                <div class="article-stats">
+                                    <span><i class="far fa-eye"></i> 986</span>
+                                    <span><i class="far fa-comment"></i> 32</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="article-image">
+                            <img src="assets/images/tech-trends.svg" alt="科技趋势" loading="lazy">
+                        </div>
+                    </article>
+                </div>
+                <div class="tag-pagination">
+                    <a href="#" class="pagination-link">查看全部文章</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">MiniBlog</div>
+                    <p class="footer-description">分享想法，连接世界。MiniBlog致力于为读者提供高质量的内容和有价值的见解。</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">快速链接</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="categories.html">分类</a></li>
+                        <li><a href="tags.html">标签</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="contact.html">联系方式</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">热门分类</h4>
+                    <ul class="footer-links">
+                        <li><a href="category-tech.html">科技</a></li>
+                        <li><a href="category-lifestyle.html">生活方式</a></li>
+                        <li><a href="category-finance.html">财经</a></li>
+                        <li><a href="category-health.html">健康</a></li>
+                        <li><a href="category-travel.html">旅行</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">联系我们</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope"></i> contact@miniblog.com</li>
+                        <li><i class="fas fa-phone"></i> +86 123 4567 8910</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 北京市朝阳区科技园A座</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2023 MiniBlog. 保留所有权利。</p>
+                <div class="footer-terms">
+                    <a href="terms.html">使用条款</a>
+                    <a href="privacy.html">隐私政策</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+    
+    <!-- 标签云交互脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 标签数据
+            const tags = [
+                { name: '人工智能', count: 42, category: 'popular', color: '#6c63ff' },
+                { name: '生活方式', count: 38, category: 'popular', color: '#ff4081' },
+                { name: '健康', count: 32, category: 'popular', color: '#00c853' },
+                { name: '理财', count: 29, category: 'popular', color: '#9c27b0' },
+                { name: '旅行', count: 25, category: 'popular', color: '#0097e6' },
+                { name: '编程', count: 23, category: 'popular', color: '#ff7e00' },
+                { name: '设计', count: 21, category: 'popular', color: '#e91e63' },
+                { name: '创业', count: 19, category: 'recent', color: '#4caf50' },
+                { name: '科技', count: 18, category: 'popular', color: '#2196f3' },
+                { name: '教育', count: 16, category: 'recent', color: '#3f51b5' },
+                { name: '美食', count: 15, category: 'recent', color: '#ff9800' },
+                { name: '运动', count: 14, category: 'recent', color: '#00bcd4' },
+                { name: '摄影', count: 13, category: 'all', color: '#9c27b0' },
+                { name: '职场', count: 12, category: 'all', color: '#607d8b' },
+                { name: '读书', count: 11, category: 'all', color: '#795548' },
+                { name: '心理', count: 10, category: 'all', color: '#f44336' },
+                { name: 'AI', count: 18, category: 'all', color: '#6c63ff' },
+                { name: 'Android', count: 8, category: 'recent', color: '#4caf50' },
+                { name: '安全', count: 7, category: 'all', color: '#f44336' },
+                { name: '爱情', count: 6, category: 'all', color: '#e91e63' },
+                { name: '博客', count: 9, category: 'all', color: '#2196f3' },
+                { name: '办公', count: 5, category: 'all', color: '#ff9800' },
+                { name: '创业', count: 19, category: 'popular', color: '#4caf50' },
+                { name: '成长', count: 12, category: 'recent', color: '#8bc34a' },
+                { name: '产品', count: 10, category: 'all', color: '#00bcd4' },
+                { name: '财务', count: 8, category: 'all', color: '#ffc107' },
+                { name: '创意', count: 6, category: 'all', color: '#9c27b0' },
+                { name: '大数据', count: 14, category: 'popular', color: '#607d8b' },
+                { name: '电影', count: 7, category: 'all', color: '#673ab7' },
+                { name: '电商', count: 6, category: 'recent', color: '#ff5722' }
+            ];
+            
+            // 获取DOM元素
+            const tagContainer = document.getElementById('tagCloudContainer');
+            const searchInput = document.getElementById('tagSearchInput');
+            const controlButtons = document.querySelectorAll('.cloud-control-btn');
+            const noTagsMessage = document.getElementById('noTagsMessage');
+            
+            // 根据标签数量确定大小类
+            function getSizeClass(count) {
+                if (count >= 30) return 'size-xl';
+                if (count >= 20) return 'size-lg';
+                if (count >= 15) return 'size-md';
+                if (count >= 10) return 'size-sm';
+                return 'size-xs';
+            }
+            
+            // 渲染标签云
+            function renderTagCloud(filter = 'all', searchTerm = '') {
+                // 清空容器
+                tagContainer.innerHTML = '';
+                
+                // 过滤标签
+                let filteredTags = tags.filter(tag => {
+                    const matchesFilter = filter === 'all' || tag.category === filter;
+                    const matchesSearch = searchTerm === '' || 
+                        tag.name.toLowerCase().includes(searchTerm.toLowerCase());
+                    return matchesFilter && matchesSearch;
+                });
+                
+                // 显示空状态或渲染标签
+                if (filteredTags.length === 0) {
+                    noTagsMessage.style.display = 'block';
+                    return;
+                }
+                
+                noTagsMessage.style.display = 'none';
+                
+                // 渲染标签
+                filteredTags.forEach(tag => {
+                    const tagElement = document.createElement('div');
+                    tagElement.className = `tag-item ${getSizeClass(tag.count)}`;
+                    tagElement.setAttribute('data-count', tag.count);
+                    tagElement.setAttribute('data-name', tag.name);
+                    
+                    // 设置标签颜色
+                    tagElement.style.backgroundColor = `${tag.color}20`; // 20% opacity
+                    tagElement.style.borderColor = tag.color;
+                    tagElement.style.color = tag.color;
+                    
+                    // 标签内容
+                    tagElement.innerHTML = `
+                        ${tag.name} <span class="tag-count">${tag.count}</span>
+                    `;
+                    
+                    // 添加点击事件
+                    tagElement.addEventListener('click', function() {
+                        // 移除其他标签的激活状态
+                        document.querySelectorAll('.tag-item').forEach(el => {
+                            el.classList.remove('active');
+                        });
+                        
+                        // 添加当前标签的激活状态
+                        this.classList.add('active');
+                        
+                        // 可以在这里添加点击标签后的操作，如显示相关文章
+                        console.log(`点击了标签: ${tag.name}, 文章数: ${tag.count}`);
+                    });
+                    
+                    // 添加到容器
+                    tagContainer.appendChild(tagElement);
+                });
+            }
+            
+            // 初始化标签云
+            renderTagCloud();
+            
+            // 搜索功能
+            searchInput.addEventListener('input', function() {
+                const activeFilter = document.querySelector('.cloud-control-btn.active').dataset.filter;
+                renderTagCloud(activeFilter, this.value);
+            });
+            
+            // 筛选按钮功能
+            controlButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 移除其他按钮的激活状态
+                    controlButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // 添加当前按钮的激活状态
+                    this.classList.add('active');
+                    
+                    // 重新渲染标签云
+                    const filter = this.dataset.filter;
+                    renderTagCloud(filter, searchInput.value);
+                });
+            });
+            
+            // 添加动画效果 - 标签浮动效果会随机变化
+            setInterval(() => {
+                const tagElements = document.querySelectorAll('.tag-item');
+                tagElements.forEach(tag => {
+                    // 随机调整动画参数
+                    const delay = Math.random() * 2;
+                    const duration = 2 + Math.random() * 2;
+                    
+                    tag.style.animationDelay = `${delay}s`;
+                    tag.style.animationDuration = `${duration}s`;
+                });
+            }, 5000);
+            
+            // 添加标签云的交互效果 - 鼠标悬停时的微小移动
+            tagContainer.addEventListener('mousemove', function(e) {
+                const tagElements = document.querySelectorAll('.tag-item');
+                const containerRect = this.getBoundingClientRect();
+                const centerX = containerRect.width / 2;
+                const centerY = containerRect.height / 2;
+                
+                tagElements.forEach(tag => {
+                    const tagRect = tag.getBoundingClientRect();
+                    const tagCenterX = tagRect.left + tagRect.width / 2 - containerRect.left;
+                    const tagCenterY = tagRect.top + tagRect.height / 2 - containerRect.top;
+                    
+                    const diffX = (tagCenterX - centerX) / centerX;
+                    const diffY = (tagCenterY - centerY) / centerY;
+                    
+                    // 添加微小的视差效果
+                    const moveX = diffX * 3;
+                    const moveY = diffY * 3;
+                    
+                    tag.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                });
+            });
+            
+            // 鼠标离开时恢复标签位置
+            tagContainer.addEventListener('mouseleave', function() {
+                const tagElements = document.querySelectorAll('.tag-item');
+                tagElements.forEach(tag => {
+                    tag.style.transform = '';
+                });
+            });
+        });
+        
+        // 图片上传墙功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取DOM元素
+            const fileInput = document.getElementById('imageUpload');
+            const uploadButton = document.querySelector('label[for="imageUpload"]');
+            const imageGallery = document.getElementById('imageGallery');
+            const uploadArea = document.querySelector('.upload-container');
+            const emptyState = document.querySelector('.empty-state');
+            
+            // 确保所有必要的元素都存在
+            if (!fileInput || !uploadButton || !imageGallery || !uploadArea || !emptyState) {
+                console.error('图片上传墙：缺少必要的DOM元素');
+                return;
+            }
+            
+            console.log('图片上传墙：DOM元素加载成功');
+            
+            // 限制图片格式和大小
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+            const maxFileSize = 5 * 1024 * 1024; // 5MB
+            const STORAGE_KEY = 'uploaded_images';
+            
+            // 从本地存储加载图片
+            function loadImagesFromStorage() {
+                const storedImages = localStorage.getItem(STORAGE_KEY);
+                if (storedImages) {
+                    const images = JSON.parse(storedImages);
+                    images.forEach(imageData => {
+                        createImageElement(imageData.src, imageData.id);
+                    });
+                    // 如果有图片，隐藏空状态
+                    if (images.length > 0) {
+                        emptyState.style.display = 'none';
+                    }
+                }
+            }
+            
+            // 保存图片到本地存储
+            function saveImagesToStorage() {
+                const images = [];
+                const imageItems = imageGallery.querySelectorAll('.image-item');
+                
+                imageItems.forEach(item => {
+                    // 只保存用户上传的图片，跳过预设的SVG图片
+                    if (item.querySelector('img') && !item.querySelector('img').src.includes('assets/images/')) {
+                        images.push({
+                            id: item.querySelector('.delete-button').dataset.id,
+                            src: item.querySelector('img').src
+                        });
+                    }
+                });
+                
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(images));
+            }
+            
+            // 创建图片元素
+            function createImageElement(src, id) {
+                const imageItem = document.createElement('div');
+                imageItem.className = 'image-item';
+                
+                // 添加图片和删除按钮
+                imageItem.innerHTML = `
+                    <img src="${src}" alt="上传的图片" class="responsive-img">
+                    <div class="image-overlay">
+                        <button class="delete-button" data-id="${id}">×</button>
+                    </div>
+                `;
+                
+                // 添加到图库
+                imageGallery.appendChild(imageItem);
+                
+                // 为删除按钮添加事件监听
+                const deleteButton = imageItem.querySelector('.delete-button');
+                deleteButton.addEventListener('click', function() {
+                    imageItem.classList.add('fade-out');
+                    setTimeout(() => {
+                        imageItem.remove();
+                        // 检查是否需要显示空状态
+                        const userImages = Array.from(imageGallery.querySelectorAll('.image-item')).filter(item => 
+                            item.querySelector('img') && !item.querySelector('img').src.includes('assets/images/')
+                        );
+                        if (userImages.length === 0) {
+                            emptyState.style.display = 'flex';
+                        }
+                        saveImagesToStorage();
+                    }, 300);
+                });
+                
+                // 添加淡入动画
+                setTimeout(() => {
+                    imageItem.classList.add('show');
+                }, 10);
+            }
+            
+            // 上传按钮点击事件
+            uploadButton.addEventListener('click', function(e) {
+                console.log('上传按钮被点击');
+                // 因为这是label，不需要手动调用fileInput.click()
+                // 标签的for属性会自动触发文件选择框
+            });
+            
+            // 文件选择事件
+            fileInput.addEventListener('change', function(e) {
+                console.log('文件选择事件触发');
+                if (e.target.files && e.target.files.length > 0) {
+                    console.log('选择了 ' + e.target.files.length + ' 个文件');
+                    handleFileUpload(e.target.files);
+                    // 重置文件输入，允许重复上传同一文件
+                    this.value = '';
+                }
+            });
+            
+            // 拖拽上传功能
+            uploadButton.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('拖拽悬停事件触发');
+                this.classList.add('dragover');
+            });
+            
+            uploadButton.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('拖拽离开事件触发');
+                this.classList.remove('dragover');
+            });
+            
+            uploadButton.addEventListener('drop', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                console.log('拖拽放下事件触发');
+                this.classList.remove('dragover');
+                
+                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    console.log('拖拽上传了 ' + e.dataTransfer.files.length + ' 个文件');
+                    handleFileUpload(e.dataTransfer.files);
+                }
+            });
+            
+            // 处理文件上传
+            function handleFileUpload(files) {
+                console.log('开始处理文件上传');
+                // 隐藏空状态
+                emptyState.style.display = 'none';
+                
+                Array.from(files).forEach(file => {
+                    console.log('处理文件:', file.name, file.type, file.size);
+                    
+                    // 验证文件类型
+                    if (!allowedTypes.includes(file.type)) {
+                        console.log('文件类型不允许:', file.type);
+                        alert('只支持 JPG、PNG、GIF 和 WebP 格式的图片');
+                        return;
+                    }
+                    
+                    // 验证文件大小
+                    if (file.size > maxFileSize) {
+                        console.log('文件大小超过限制:', file.size);
+                        alert('图片大小不能超过 5MB');
+                        return;
+                    }
+                    
+                    console.log('文件验证通过，开始读取文件');
+                    // 创建文件读取器
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        console.log('文件读取完成，准备添加到页面');
+                        const imageId = Date.now().toString();
+                        createImageElement(e.target.result, imageId);
+                        saveImagesToStorage();
+                    };
+                    
+                    reader.onerror = function(error) {
+                        console.error('文件读取失败:', error);
+                    };
+                    
+                    reader.readAsDataURL(file);
+                });
+            }
+            
+            // 初始化
+            loadImagesFromStorage();
+            
+            // 检查是否有预设图片，如果没有则显示空状态
+            const hasPresetImages = imageGallery.querySelectorAll('.image-item').length > 0;
+            if (!hasPresetImages && localStorage.getItem(STORAGE_KEY) === null) {
+                emptyState.style.display = 'flex';
+            } else {
+                emptyState.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

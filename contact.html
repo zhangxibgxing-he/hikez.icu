@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - MiniBlog</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 联系页面特定样式 */
+        .contact-page {
+            padding: 60px 0;
+            background-color: var(--light-gray);
+        }
+
+        .contact-container {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* 联系信息区域 */
+        .contact-info {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('assets/images/contact-bg.svg') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .contact-info-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-subtitle {
+            margin-bottom: 50px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .info-list {
+            margin-bottom: 50px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--white);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .info-item:hover .info-icon {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .info-text h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .info-text p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .contact-social-link {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .contact-social-link:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        /* 地图区域 */
+        .map-container {
+            position: relative;
+            height: 300px;
+            background-color: #f0f0f0;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* 联系表单区域 */
+        .contact-form-section {
+            padding: 60px;
+        }
+
+        .form-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .form-subtitle {
+            color: var(--text-light);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 30px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            background-color: var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: var(--white);
+            box-shadow: 0 0 0 5px rgba(2, 132, 199, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 40px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-submit:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(2, 132, 199, 0.2);
+        }
+
+        .form-submit:active {
+            transform: translateY(-1px);
+        }
+
+        .form-submit i {
+            margin-right: 10px;
+        }
+
+        /* 常见问题区域 */
+        .faq-section {
+            margin-top: 80px;
+        }
+
+        .faq-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .faq-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background-color: var(--white);
+            color: var(--secondary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .faq-question:hover {
+            background-color: var(--light-gray);
+            border-color: var(--border-color);
+        }
+
+        .faq-question.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        .faq-question-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-question.active .faq-question-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background-color: var(--white);
+        }
+
+        .faq-answer.active {
+            max-height: 300px;
+            padding: 0 30px 20px 30px;
+        }
+
+        .faq-answer p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                padding: 40px;
+            }
+
+            .contact-form-section {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .contact-page {
+                padding: 40px 0;
+            }
+
+            .contact-info,
+            .contact-form-section {
+                padding: 30px;
+            }
+
+            .contact-title {
+                font-size: 2rem;
+            }
+
+            .form-title {
+                font-size: 1.8rem;
+            }
+
+            .faq-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-page {
+                padding: 30px 0;
+            }
+
+            .contact-info,
+            .contact-form-section {
+                padding: 25px;
+            }
+
+            .info-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .info-icon {
+                margin-bottom: 15px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-submit {
+                width: 100%;
+            }
+
+            .faq-question {
+                padding: 15px 20px;
+            }
+
+            .faq-answer.active {
+                padding: 0 20px 15px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-title {
+                font-size: 1.8rem;
+            }
+
+            .form-title {
+                font-size: 1.6rem;
+            }
+
+            .faq-title {
+                font-size: 1.8rem;
+            }
+
+            .contact-social {
+                justify-content: center;
+            }
+        }
+
+        /* 表单验证样式 */
+        .form-group.error .form-input,
+        .form-group.error .form-textarea {
+            border-color: #e53e3e;
+            background-color: rgba(229, 62, 62, 0.05);
+        }
+
+        .form-group.success .form-input,
+        .form-group.success .form-textarea {
+            border-color: #38a169;
+            background-color: rgba(56, 161, 105, 0.05);
+        }
+
+        .error-message {
+            color: #e53e3e;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        /* 表单提交成功样式 */
+        .form-success {
+            text-align: center;
+            padding: 40px;
+            background-color: rgba(56, 161, 105, 0.1);
+            border-radius: var(--border-radius);
+            border: 2px solid #38a169;
+            display: none;
+        }
+
+        .form-success.active {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #38a169;
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+
+        .success-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #38a169;
+            margin-bottom: 15px;
+        }
+
+        .success-message {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .back-to-contact {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #38a169;
+            color: var(--white);
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .back-to-contact:hover {
+            background-color: #2f855a;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">MiniBlog</a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html" class="nav-link">首页</a></li>
+                        <li class="nav-item"><a href="categories.html" class="nav-link">分类</a></li>
+                        <li class="nav-item"><a href="tags.html" class="nav-link">标签</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">关于</a></li>
+                        <li class="nav-item"><a href="login.html" class="nav-link login-button"><i class="fas fa-user"></i> 登录</a></li>
+                    </ul>
+                </nav>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索文章...">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </div>
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <span class="logo">MiniBlog</span>
+                <button class="close-menu-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <ul class="mobile-nav-list">
+                <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">首页</a></li>
+                <li class="mobile-nav-item"><a href="categories.html" class="mobile-nav-link">分类</a></li>
+                <li class="mobile-nav-item"><a href="tags.html" class="mobile-nav-link">标签</a></li>
+                <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">关于</a></li>
+                <li class="mobile-nav-item"><a href="login.html" class="mobile-nav-link mobile-login-button"><i class="fas fa-user"></i> 登录</a></li>
+            </ul>
+            <div class="mobile-search-box">
+                <input type="text" placeholder="搜索文章...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 联系我们部分 -->
+    <section class="contact-page">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-content">
+                    <!-- 联系信息区域 -->
+                    <div class="contact-info">
+                        <div class="contact-info-content">
+                            <h1 class="contact-title">联系我们</h1>
+                            <p class="contact-subtitle">无论您有什么问题、建议或合作意向，我们都很乐意听到您的声音。请通过以下方式与我们联系，我们将尽快回复您。</p>
+                            
+                            <div class="info-list">
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <h4>电子邮箱</h4>
+                                        <p>contact@miniblog.com</p>
+                                        <p>support@miniblog.com</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <h4>电话</h4>
+                                        <p>+86 123 4567 8910</p>
+                                        <p>+86 10 8765 4321</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <h4>地址</h4>
+                                        <p>北京市朝阳区科技园A座</p>
+                                        <p>邮编: 100000</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <div class="info-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div class="info-text">
+                                        <h4>工作时间</h4>
+                                        <p>周一至周五: 9:00 - 18:00</p>
+                                        <p>周六: 10:00 - 16:00</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-social">
+                                <a href="#" class="contact-social-link" title="微博"><i class="fab fa-weibo"></i></a>
+                                <a href="#" class="contact-social-link" title="微信"><i class="fab fa-weixin"></i></a>
+                                <a href="#" class="contact-social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="contact-social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="contact-social-link" title="GitHub"><i class="fab fa-github"></i></a>
+                            </div>
+                            
+                            <div class="map-container">
+                                <!-- 这里可以嵌入实际的地图 -->
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3052.4402973424674!2d116.44768881553548!3d39.90868069422396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35f1ad1d22d71281%3A0x122c3a1ee248e396!2z5ZKM5bGC5ri45rWL5rW36YO95rW36YO9!5e0!3m2!1szh-CN!2sus!4v1683798183824!5m2!1szh-CN!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 联系表单区域 -->
+                    <div class="contact-form-section">
+                        <h2 class="form-title">发送消息</h2>
+                        <p class="form-subtitle">如果您有任何问题、建议或合作意向，请填写下面的表单，我们会尽快回复您。</p>
+                        
+                        <div class="form-success">
+                            <div class="success-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <h3 class="success-title">消息发送成功！</h3>
+                            <p class="success-message">感谢您的留言，我们已经收到您的消息，并将在24小时内回复您。</p>
+                            <a href="#" class="back-to-contact">返回表单</a>
+                        </div>
+                        
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name" class="form-label">姓名 <span>*</span></label>
+                                    <input type="text" id="name" name="name" class="form-input" required>
+                                    <div class="error-message">请输入您的姓名</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email" class="form-label">电子邮箱 <span>*</span></label>
+                                    <input type="email" id="email" name="email" class="form-input" required>
+                                    <div class="error-message">请输入有效的电子邮箱地址</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone" class="form-label">电话</label>
+                                    <input type="tel" id="phone" name="phone" class="form-input">
+                                    <div class="error-message">请输入有效的电话号码</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="subject" class="form-label">主题 <span>*</span></label>
+                                    <input type="text" id="subject" name="subject" class="form-input" required>
+                                    <div class="error-message">请输入消息主题</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message" class="form-label">消息内容 <span>*</span></label>
+                                <textarea id="message" name="message" class="form-textarea" required></textarea>
+                                <div class="error-message">请输入消息内容</div>
+                            </div>
+                            
+                            <button type="submit" class="form-submit">
+                                <i class="fas fa-paper-plane"></i>
+                                发送消息
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 常见问题区域 -->
+            <div class="faq-section">
+                <h2 class="faq-title">常见问题</h2>
+                <p class="faq-subtitle">这里是一些用户经常问到的问题，如果您的问题没有在这里得到解答，请随时联系我们。</p>
+                
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>如何提交我的文章到 MiniBlog？</span>
+                            <i class="fas fa-chevron-down faq-question-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>如果您想成为 MiniBlog 的作者并提交文章，请发送邮件至 contribute@miniblog.com，附上您的个人简介和一篇示例文章。我们的编辑团队会审核您的申请，审核通过后，您将收到如何使用我们的内容管理系统的指南。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>MiniBlog 接受什么样的内容？</span>
+                            <i class="fas fa-chevron-down faq-question-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>我们欢迎高质量、原创的内容，涵盖科技、生活方式、财经、健康、旅行等多个领域。内容应该具有实用性、信息量和可读性，避免广告性质的内容。所有提交的文章都会经过我们的编辑审核，确保内容质量和准确性。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>如何联系 MiniBlog 进行商务合作？</span>
+                            <i class="fas fa-chevron-down faq-question-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>对于商务合作，包括广告投放、赞助内容、品牌合作等，请发送邮件至 business@miniblog.com，或在联系表单中选择"商务合作"主题。我们的商务团队将在2-3个工作日内与您取得联系，讨论具体的合作细节。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>我如何报告不当内容？</span>
+                            <i class="fas fa-chevron-down faq-question-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>我们致力于维护 MiniBlog 的内容质量和社区环境。如果您发现任何不当内容，包括但不限于版权侵犯、虚假信息、骚扰性内容等，请发送邮件至 abuse@miniblog.com，提供相关文章链接和问题描述。我们会尽快审核并采取相应措施。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>用户评论政策是什么？</span>
+                            <i class="fas fa-chevron-down faq-question-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>MiniBlog 鼓励开放、尊重的讨论。我们欢迎有建设性的评论，但不允许任何形式的歧视、骚扰、垃圾信息或广告内容。所有评论都经过审核，不符合我们政策的评论将被删除。重复违规的用户可能会被禁止评论。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">MiniBlog</div>
+                    <p class="footer-description">分享想法，连接世界。MiniBlog致力于为读者提供高质量的内容和有价值的见解。</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">快速链接</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="categories.html">分类</a></li>
+                        <li><a href="tags.html">标签</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="contact.html">联系方式</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">热门分类</h4>
+                    <ul class="footer-links">
+                        <li><a href="category-tech.html">科技</a></li>
+                        <li><a href="#">生活方式</a></li>
+                        <li><a href="#">财经</a></li>
+                        <li><a href="#">健康</a></li>
+                        <li><a href="#">旅行</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">联系我们</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope"></i> contact@miniblog.com</li>
+                        <li><i class="fas fa-phone"></i> +86 123 4567 8910</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 北京市朝阳区科技园A座</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2023 MiniBlog. 保留所有权利。</p>
+                <div class="footer-terms">
+                    <a href="terms.html">使用条款</a>
+                    <a href="privacy.html">隐私政策</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 表单验证
+            const contactForm = document.getElementById('contactForm');
+            const formSuccess = document.querySelector('.form-success');
+            const backToContact = document.querySelector('.back-to-contact');
+            
+            // 表单验证函数
+            function validateForm() {
+                let isValid = true;
+                
+                // 验证姓名
+                const name = document.getElementById('name');
+                if (!name.value.trim()) {
+                    setError(name, '请输入您的姓名');
+                    isValid = false;
+                } else {
+                    setSuccess(name);
+                }
+                
+                // 验证邮箱
+                const email = document.getElementById('email');
+                if (!email.value.trim()) {
+                    setError(email, '请输入您的电子邮箱');
+                    isValid = false;
+                } else if (!isValidEmail(email.value.trim())) {
+                    setError(email, '请输入有效的电子邮箱地址');
+                    isValid = false;
+                } else {
+                    setSuccess(email);
+                }
+                
+                // 验证电话（可选）
+                const phone = document.getElementById('phone');
+                if (phone.value.trim() && !isValidPhone(phone.value.trim())) {
+                    setError(phone, '请输入有效的电话号码');
+                    isValid = false;
+                } else {
+                    setSuccess(phone);
+                }
+                
+                // 验证主题
+                const subject = document.getElementById('subject');
+                if (!subject.value.trim()) {
+                    setError(subject, '请输入消息主题');
+                    isValid = false;
+                } else {
+                    setSuccess(subject);
+                }
+                
+                // 验证消息内容
+                const message = document.getElementById('message');
+                if (!message.value.trim()) {
+                    setError(message, '请输入消息内容');
+                    isValid = false;
+                } else if (message.value.trim().length < 10) {
+                    setError(message, '消息内容至少需要10个字符');
+                    isValid = false;
+                } else {
+                    setSuccess(message);
+                }
+                
+                return isValid;
+            }
+            
+            // 邮箱验证函数
+            function isValidEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            // 电话验证函数
+            function isValidPhone(phone) {
+                const re = /^[\d\s\-()]+$/;
+                return re.test(phone);
+            }
+            
+            // 设置错误状态
+            function setError(element, message) {
+                const formGroup = element.parentElement;
+                formGroup.classList.remove('success');
+                formGroup.classList.add('error');
+                const errorMessage = formGroup.querySelector('.error-message');
+                errorMessage.textContent = message;
+            }
+            
+            // 设置成功状态
+            function setSuccess(element) {
+                const formGroup = element.parentElement;
+                formGroup.classList.remove('error');
+                formGroup.classList.add('success');
+            }
+            
+            // 表单提交事件
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (validateForm()) {
+                    // 这里可以添加表单提交逻辑，例如AJAX请求
+                    // 为了演示，我们直接显示成功消息
+                    contactForm.style.display = 'none';
+                    formSuccess.classList.add('active');
+                }
+            });
+            
+            // 返回表单按钮
+            backToContact.addEventListener('click', function(e) {
+                e.preventDefault();
+                formSuccess.classList.remove('active');
+                contactForm.style.display = 'grid';
+                contactForm.reset();
+                
+                // 重置所有字段的状态
+                const formGroups = document.querySelectorAll('.form-group');
+                formGroups.forEach(group => {
+                    group.classList.remove('error', 'success');
+                });
+            });
+            
+            // 添加输入事件监听器，实时验证
+            const formInputs = contactForm.querySelectorAll('input, textarea');
+            formInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    // 实时验证当前字段
+                    if (this.id === 'name' && this.value.trim()) {
+                        setSuccess(this);
+                    }
+                    if (this.id === 'email' && this.value.trim()) {
+                        if (isValidEmail(this.value.trim())) {
+                            setSuccess(this);
+                        } else {
+                            setError(this, '请输入有效的电子邮箱地址');
+                        }
+                    }
+                    if (this.id === 'phone' && this.value.trim()) {
+                        if (isValidPhone(this.value.trim())) {
+                            setSuccess(this);
+                        } else {
+                            setError(this, '请输入有效的电话号码');
+                        }
+                    }
+                    if (this.id === 'subject' && this.value.trim()) {
+                        setSuccess(this);
+                    }
+                    if (this.id === 'message' && this.value.trim()) {
+                        if (this.value.trim().length >= 10) {
+                            setSuccess(this);
+                        } else {
+                            setError(this, '消息内容至少需要10个字符');
+                        }
+                    }
+                });
+            });
+            
+            // FAQ 手风琴效果
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    // 切换当前问题的状态
+                    this.classList.toggle('active');
+                    const answer = this.nextElementSibling;
+                    answer.classList.toggle('active');
+                    
+                    // 关闭其他所有问题
+                    faqQuestions.forEach(otherQuestion => {
+                        if (otherQuestion !== this) {
+                            otherQuestion.classList.remove('active');
+                            otherQuestion.nextElementSibling.classList.remove('active');
+                        }
+                    });
+                });
+            });
+            
+            // 默认打开第一个FAQ
+            if (faqQuestions.length > 0) {
+                faqQuestions[0].classList.add('active');
+                faqQuestions[0].nextElementSibling.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

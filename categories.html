@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章分类 - MiniBlog</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 分类页面特定样式 */
+        .categories-page {
+            padding: 40px 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .page-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .category-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .category-image img {
+            transform: scale(1.05);
+        }
+
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.7));
+        }
+
+        .category-content {
+            padding: 30px;
+            position: relative;
+        }
+
+        .category-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .category-name::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .category-description {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .category-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .category-count {
+            color: var(--primary-color);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .category-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--secondary-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .category-link:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .popular-categories {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .popular-categories-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .popular-category-item {
+            flex: 1;
+            min-width: 200px;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .popular-category-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .popular-category-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        .popular-category-info p {
+            color: var(--text-lighter);
+            font-size: 0.9rem;
+        }
+
+        .category-articles {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .category-articles-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .category-articles-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-articles-count {
+            background-color: var(--light-gray);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--text-lighter);
+        }
+
+        .category-articles-list .article {
+            border-bottom: 1px solid var(--border-color);
+            padding: 30px 0;
+            margin-bottom: 0;
+            border-radius: 0;
+            box-shadow: none;
+            background: none;
+        }
+
+        .category-articles-list .article:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .category-articles-list .article:hover {
+            transform: none;
+        }
+
+        .category-articles-list .article:hover .article-image img {
+            transform: scale(1.05);
+        }
+
+        .category-articles-list .article-content {
+            padding: 0;
+        }
+
+        .category-pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .category-articles {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .categories-page {
+                padding: 30px 0;
+            }
+
+            .page-header {
+                margin-bottom: 40px;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .page-subtitle {
+                font-size: 1rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .popular-category-item {
+                min-width: 100%;
+            }
+
+            .category-articles {
+                padding: 20px;
+            }
+
+            .category-articles-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .category-articles-title {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 1.6rem;
+            }
+
+            .category-content {
+                padding: 20px;
+            }
+
+            .category-name {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">MiniBlog</a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html" class="nav-link">首页</a></li>
+                        <li class="nav-item"><a href="categories.html" class="nav-link active">分类</a></li>
+                        <li class="nav-item"><a href="tags.html" class="nav-link">标签</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link">关于</a></li>
+                        <li class="nav-item"><a href="login.html" class="nav-link login-button"><i class="fas fa-user"></i> 登录</a></li>
+                    </ul>
+                </nav>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索文章...">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </div>
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <span class="logo">MiniBlog</span>
+                <button class="close-menu-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <ul class="mobile-nav-list">
+                <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">首页</a></li>
+                <li class="mobile-nav-item"><a href="categories.html" class="mobile-nav-link">分类</a></li>
+                <li class="mobile-nav-item"><a href="tags.html" class="mobile-nav-link">标签</a></li>
+                <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">关于</a></li>
+                <li class="mobile-nav-item"><a href="login.html" class="mobile-nav-link mobile-login-button"><i class="fas fa-user"></i> 登录</a></li>
+            </ul>
+            <div class="mobile-search-box">
+                <input type="text" placeholder="搜索文章...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主要内容 -->
+    <main class="main">
+        <div class="container">
+            <!-- 页面头部 -->
+            <div class="page-header">
+                <h1 class="page-title">文章分类</h1>
+                <p class="page-subtitle">浏览我们精心分类的内容，发现您感兴趣的主题和文章。每个分类都包含相关主题的优质内容，帮助您深入了解各个领域。</p>
+            </div>
+
+            <!-- 分类网格 -->
+            <div class="categories-grid">
+                <!-- 科技分类 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="assets/images/tech-category.svg" alt="科技分类" loading="lazy">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h2 class="category-name">科技</h2>
+                        <p class="category-description">探索最新科技动态、创新产品、前沿技术和未来趋势。从人工智能到虚拟现实，从软件开发到硬件评测，我们提供全面的科技资讯。</p>
+                        <div class="category-meta">
+                            <span class="category-count"><i class="far fa-file-alt"></i> 42 篇文章</span>
+                            <a href="category-tech.html" class="category-link">浏览文章 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 生活方式分类 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="assets/images/lifestyle-category.svg" alt="生活方式分类" loading="lazy">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h2 class="category-name">生活方式</h2>
+                        <p class="category-description">分享健康、时尚、美食、旅行等生活方面的见解和建议。我们的文章旨在帮助您提升生活品质，发现生活中的美好和乐趣。</p>
+                        <div class="category-meta">
+                            <span class="category-count"><i class="far fa-file-alt"></i> 35 篇文章</span>
+                            <a href="category-lifestyle.html" class="category-link">浏览文章 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 财经分类 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="assets/images/finance-category.svg" alt="财经分类" loading="lazy">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h2 class="category-name">财经</h2>
+                        <p class="category-description">提供个人理财、投资策略、市场分析和创业建议。无论您是理财新手还是经验丰富的投资者，都能在这里找到有价值的财务知识。</p>
+                        <div class="category-meta">
+                            <span class="category-count"><i class="far fa-file-alt"></i> 28 篇文章</span>
+                            <a href="category-finance.html" class="category-link">浏览文章 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 健康分类 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="assets/images/health-category.svg" alt="健康分类" loading="lazy">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h2 class="category-name">健康</h2>
+                        <p class="category-description">关注身心健康、营养学、健身和医疗保健。我们的健康文章由专业人士撰写，旨在帮助您保持身体和心理的最佳状态。</p>
+                        <div class="category-meta">
+                            <span class="category-count"><i class="far fa-file-alt"></i> 24 篇文章</span>
+                            <a href="category-health.html" class="category-link">浏览文章 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 旅行分类 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="assets/images/travel-category.svg" alt="旅行分类" loading="lazy">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h2 class="category-name">旅行</h2>
+                        <p class="category-description">分享旅行攻略、目的地推荐、旅游体验和旅行摄影。无论您喜欢探索自然风光还是城市文化，这里都有适合您的旅行灵感。</p>
+                        <div class="category-meta">
+                            <span class="category-count"><i class="far fa-file-alt"></i> 19 篇文章</span>
+                            <a href="category-travel.html" class="category-link">浏览文章 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 教育分类 -->
+                <div class="category-card">
+                    <div class="category-image">
+                        <img src="assets/images/education-category.svg" alt="教育分类" loading="lazy">
+                        <div class="category-overlay"></div>
+                    </div>
+                    <div class="category-content">
+                        <h2 class="category-name">教育</h2>
+                        <p class="category-description">讨论学习方法、教育趋势、职业发展和终身学习。我们的教育文章致力于帮助读者拓展知识领域，提升个人能力。</p>
+                        <div class="category-meta">
+                            <span class="category-count"><i class="far fa-file-alt"></i> 15 篇文章</span>
+                            <a href="category-education.html" class="category-link">浏览文章 <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 热门分类 -->
+            <div class="popular-categories">
+                <h2 class="section-title">热门分类</h2>
+                <div class="popular-categories-list">
+                    <div class="popular-category-item">
+                        <div class="category-icon"><i class="fas fa-microchip"></i></div>
+                        <div class="popular-category-info">
+                            <h4>科技前沿</h4>
+                            <p>12 篇热门文章</p>
+                        </div>
+                    </div>
+                    <div class="popular-category-item">
+                        <div class="category-icon"><i class="fas fa-heartbeat"></i></div>
+                        <div class="popular-category-info">
+                            <h4>健康生活</h4>
+                            <p>10 篇热门文章</p>
+                        </div>
+                    </div>
+                    <div class="popular-category-item">
+                        <div class="category-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="popular-category-info">
+                            <h4>投资理财</h4>
+                            <p>9 篇热门文章</p>
+                        </div>
+                    </div>
+                    <div class="popular-category-item">
+                        <div class="category-icon"><i class="fas fa-plane"></i></div>
+                        <div class="popular-category-info">
+                            <h4>旅行攻略</h4>
+                            <p>8 篇热门文章</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分类文章预览 -->
+            <div class="category-articles">
+                <div class="category-articles-header">
+                    <h3 class="category-articles-title">
+                        <span class="category"><a href="category-tech.html">科技</a></span>
+                        <span class="category-articles-count">42 篇文章</span>
+                    </h3>
+                    <a href="category-tech.html" class="category-link">查看全部 <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-articles-list">
+                    <article class="article">
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="date">2023-10-15</span>
+                            </div>
+                            <h2 class="article-title"><a href="article1.html">人工智能如何改变我们的生活和工作方式</a></h2>
+                            <p class="article-excerpt">随着人工智能技术的快速发展，我们的生活和工作方式正在发生翻天覆地的变化。从智能助手到自动驾驶汽车，从医疗诊断到个性化推荐，AI已经深入到我们生活的方方面面。</p>
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <img src="assets/images/author-avatar.svg" alt="作者头像" class="author-avatar">
+                                    <div class="author-details">
+                                        <span class="author-name">张明</span>
+                                    </div>
+                                </div>
+                                <div class="article-stats">
+                                    <span><i class="far fa-eye"></i> 1.2k</span>
+                                    <span><i class="far fa-comment"></i> 45</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="article-image">
+                            <img src="assets/images/ai-article.svg" alt="人工智能" loading="lazy">
+                        </div>
+                    </article>
+                    <article class="article">
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="date">2023-10-01</span>
+                            </div>
+                            <h2 class="article-title"><a href="article5.html">2023年值得关注的十大科技趋势</a></h2>
+                            <p class="article-excerpt">探索2023年将对我们生活和工作产生重大影响的十大科技趋势，从人工智能到量子计算，从元宇宙到可持续能源。了解这些趋势将帮助您更好地适应未来的变化。</p>
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <img src="assets/images/author-avatar5.svg" alt="作者头像" class="author-avatar">
+                                    <div class="author-details">
+                                        <span class="author-name">刘科技</span>
+                                    </div>
+                                </div>
+                                <div class="article-stats">
+                                    <span><i class="far fa-eye"></i> 986</span>
+                                    <span><i class="far fa-comment"></i> 32</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="article-image">
+                            <img src="assets/images/tech-trends.svg" alt="科技趋势" loading="lazy">
+                        </div>
+                    </article>
+                </div>
+                <div class="category-pagination">
+                    <a href="category-tech.html" class="pagination-link">查看全部文章</a>
+                </div>
+            </div>
+
+            <div class="category-articles">
+                <div class="category-articles-header">
+                    <h3 class="category-articles-title">
+                        <span class="category"><a href="category-lifestyle.html">生活方式</a></span>
+                        <span class="category-articles-count">35 篇文章</span>
+                    </h3>
+                    <a href="category-lifestyle.html" class="category-link">查看全部 <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-articles-list">
+                    <article class="article">
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="date">2023-10-12</span>
+                            </div>
+                            <h2 class="article-title"><a href="article2.html">数字极简主义：如何在信息爆炸时代保持专注</a></h2>
+                            <p class="article-excerpt">在当今这个信息过载的时代，我们每天都被无数的通知、消息和内容所包围。数字极简主义提供了一种方法，帮助我们重新掌控自己的注意力，减少数字工具对我们生活的负面影响。</p>
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <img src="assets/images/author-avatar2.svg" alt="作者头像" class="author-avatar">
+                                    <div class="author-details">
+                                        <span class="author-name">李华</span>
+                                    </div>
+                                </div>
+                                <div class="article-stats">
+                                    <span><i class="far fa-eye"></i> 986</span>
+                                    <span><i class="far fa-comment"></i> 32</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="article-image">
+                            <img src="assets/images/minimalism-article.svg" alt="数字极简主义" loading="lazy">
+                        </div>
+                    </article>
+                    <article class="article">
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="date">2023-09-25</span>
+                            </div>
+                            <h2 class="article-title"><a href="article7.html">居家办公空间打造指南：提升效率与舒适度</a></h2>
+                            <p class="article-excerpt">随着远程工作的普及，打造一个舒适、高效的居家办公空间变得尤为重要。本文提供了实用的建议，帮助您创建一个既美观又实用的工作环境。</p>
+                            <div class="article-footer">
+                                <div class="author-info">
+                                    <img src="assets/images/author-avatar6.svg" alt="作者头像" class="author-avatar">
+                                    <div class="author-details">
+                                        <span class="author-name">赵设计师</span>
+                                    </div>
+                                </div>
+                                <div class="article-stats">
+                                    <span><i class="far fa-eye"></i> 875</span>
+                                    <span><i class="far fa-comment"></i> 28</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="article-image">
+                            <img src="assets/images/home-office.svg" alt="居家办公" loading="lazy">
+                        </div>
+                    </article>
+                </div>
+                <div class="category-pagination">
+                    <a href="category-lifestyle.html" class="pagination-link">查看全部文章</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">MiniBlog</div>
+                    <p class="footer-description">分享想法，连接世界。MiniBlog致力于为读者提供高质量的内容和有价值的见解。</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">快速链接</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="categories.html">分类</a></li>
+                        <li><a href="tags.html">标签</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="contact.html">联系方式</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">热门分类</h4>
+                    <ul class="footer-links">
+                        <li><a href="category-tech.html">科技</a></li>
+                        <li><a href="category-lifestyle.html">生活方式</a></li>
+                        <li><a href="category-finance.html">财经</a></li>
+                        <li><a href="category-health.html">健康</a></li>
+                        <li><a href="category-travel.html">旅行</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">联系我们</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope"></i> contact@miniblog.com</li>
+                        <li><i class="fas fa-phone"></i> +86 123 4567 8910</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 北京市朝阳区科技园A座</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2023 MiniBlog. 保留所有权利。</p>
+                <div class="footer-terms">
+                    <a href="terms.html">使用条款</a>
+                    <a href="privacy.html">隐私政策</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

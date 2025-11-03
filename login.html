@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - MiniBlog</title>
+    <!-- 引入Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入主样式文件 -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        /* 登录页面特定样式 */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* 添加动态效果 */
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .login-container::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        
+        .login-wrapper {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            overflow: hidden;
+            /* 确保表单在背景效果之上 */
+            z-index: 2;
+            /* 添加玻璃态效果 */
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .login-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-header .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-header .subtitle {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .login-form {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-input {
+            position: relative;
+        }
+        
+        .form-input i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        
+        .form-input input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+        
+        .remember-me input {
+            margin-right: 0.5rem;
+        }
+        
+        .forgot-password {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s ease;
+        }
+        
+        .forgot-password:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        .login-button {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .login-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .register-link p {
+            color: #666;
+        }
+        
+        .register-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .register-link a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        .social-login {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e1e1e1;
+        }
+        
+        .social-login h4 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #666;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .social-login h4::before,
+        .social-login h4::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: #e1e1e1;
+        }
+        
+        .social-login h4::before {
+            left: 0;
+        }
+        
+        .social-login h4::after {
+            right: 0;
+        }
+        
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .social-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #e1e1e1;
+            background: #ffffff;
+            color: #666;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .social-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .social-button.facebook:hover {
+            color: #1877f2;
+            border-color: #1877f2;
+        }
+        
+        .social-button.google:hover {
+            color: #ea4335;
+            border-color: #ea4335;
+        }
+        
+        .social-button.weibo:hover {
+            color: #e6162d;
+            border-color: #e6162d;
+        }
+        
+        .social-button.weixin:hover {
+            color: #07c160;
+            border-color: #07c160;
+        }
+        
+        .social-button.qq:hover {
+            color: #12b7f5;
+            border-color: #12b7f5;
+        }
+        
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #fcc;
+            font-size: 0.875rem;
+            display: none;
+        }
+        
+        .success-message {
+            background: #efe;
+            color: #366;
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #cfc;
+            font-size: 0.875rem;
+            display: none;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .login-wrapper {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .login-header .logo {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .login-wrapper {
+                padding: 1.5rem;
+                margin: 0.5rem;
+            }
+            
+            .form-input input {
+                padding: 0.75rem 0.875rem 0.75rem 2.5rem;
+            }
+            
+            .social-buttons {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录容器 -->
+    <div class="login-container">
+        <div class="login-wrapper">
+            <!-- 登录头部 -->
+            <div class="login-header">
+                <div class="logo">MiniBlog</div>
+                <p class="subtitle">欢迎回来，请登录您的账户</p>
+            </div>
+            
+            <!-- 错误/成功消息 -->
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+            
+            <!-- 登录表单 -->
+            <form id="loginForm" class="login-form" novalidate>
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <div class="form-input">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <div class="form-input">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <label for="rememberMe">记住我</label>
+                    </div>
+                    <a href="#" class="forgot-password">忘记密码？</a>
+                </div>
+                
+                <button type="submit" class="login-button">登录</button>
+            </form>
+            
+            <!-- 注册链接 -->
+            <div class="register-link">
+                <p>还没有账户？ <a href="register.html">立即注册</a></p>
+            </div>
+            
+            <!-- 社交登录 -->
+            <div class="social-login">
+                <h4>或者使用以下方式登录</h4>
+                <div class="social-buttons">
+                    <button type="button" class="social-button facebook"><i class="fab fa-facebook-f"></i></button>
+                    <button type="button" class="social-button google"><i class="fab fa-google"></i></button>
+                    <button type="button" class="social-button weibo"><i class="fab fa-weibo"></i></button>
+                    <button type="button" class="social-button weixin"><i class="fab fa-weixin"></i></button>
+                    <button type="button" id="qqLoginBtn" class="social-button qq"><i class="fab fa-qq"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // QQ登录按钮点击事件
+            document.getElementById('qqLoginBtn').addEventListener('click', function() {
+                // QQ互联开放平台授权URL（使用测试参数，实际应用需替换为真实appid）
+                // 在实际项目中，需要在QQ互联平台(connect.qq.com)注册应用获取appid
+                const appid = '101964212'; // 示例appid，仅用于演示
+                const redirect_uri = encodeURIComponent('http://localhost:8080/login.html'); // 授权回调地址
+                const response_type = 'code';
+                const scope = 'get_user_info'; // 请求的权限范围
+                const state = 'qq_login_' + Date.now(); // 防止CSRF攻击的随机字符串
+                
+                // 构建QQ授权URL
+                const qqAuthUrl = `https://graph.qq.com/oauth2.0/authorize?response_type=${response_type}&client_id=${appid}&redirect_uri=${redirect_uri}&scope=${scope}&state=${state}`;
+                
+                // 记录state到localStorage，用于后续验证
+                localStorage.setItem('qq_oauth_state', state);
+                
+                // 跳转到QQ授权页面
+                window.location.href = qqAuthUrl;
+            });
+            
+            // 微信登录按钮点击事件
+            document.querySelector('.social-button.weixin').addEventListener('click', function() {
+                // 微信开放平台授权URL（使用测试参数，实际应用需替换为真实appid）
+                // 在实际项目中，需要在微信开放平台(open.weixin.qq.com)注册网站应用获取appid
+                const appid = 'wx1234567890123456'; // 示例appid，仅用于演示
+                const redirect_uri = encodeURIComponent('http://localhost:8080/login.html'); // 授权回调地址
+                const response_type = 'code';
+                const scope = 'snsapi_login'; // 网站应用微信登录的固定scope值
+                const state = 'weixin_login_' + Date.now(); // 防止CSRF攻击的随机字符串
+                
+                // 构建微信授权URL
+                const weixinAuthUrl = `https://open.weixin.qq.com/connect/qrconnect?appid=${appid}&redirect_uri=${redirect_uri}&response_type=${response_type}&scope=${scope}&state=${state}#wechat_redirect`;
+                
+                // 记录state到localStorage，用于后续验证
+                localStorage.setItem('weixin_oauth_state', state);
+                
+                // 跳转到微信授权页面
+                window.location.href = weixinAuthUrl;
+            });
+            
+            // 微博登录按钮点击事件
+            document.querySelector('.social-button.weibo').addEventListener('click', function() {
+                // 微博开放平台授权URL（使用测试参数，实际应用需替换为真实appid）
+                // 在实际项目中，需要在微博开放平台(open.weibo.com)注册应用获取appid
+                const appid = '3168340792'; // 示例appid，仅用于演示
+                const redirect_uri = encodeURIComponent('http://localhost:8080/login.html'); // 授权回调地址
+                const response_type = 'code';
+                const state = 'weibo_login_' + Date.now(); // 防止CSRF攻击的随机字符串
+                
+                // 构建微博授权URL
+                const weiboAuthUrl = `https://api.weibo.com/oauth2/authorize?client_id=${appid}&redirect_uri=${redirect_uri}&response_type=${response_type}&state=${state}`;
+                
+                // 记录state到localStorage，用于后续验证
+                localStorage.setItem('weibo_oauth_state', state);
+                
+                // 跳转到微博授权页面
+                window.location.href = weiboAuthUrl;
+            });
+            
+            // Facebook登录按钮点击事件
+            document.querySelector('.social-button.facebook').addEventListener('click', function() {
+                // Facebook开放平台授权URL（使用测试参数，实际应用需替换为真实appid）
+                // 在实际项目中，需要在Facebook开发者平台(developers.facebook.com)注册应用获取appid
+                const appid = '1234567890123456'; // 示例appid，仅用于演示
+                const redirect_uri = encodeURIComponent('http://localhost:8080/login.html'); // 授权回调地址
+                const response_type = 'code';
+                const state = 'facebook_login_' + Date.now(); // 防止CSRF攻击的随机字符串
+                const scope = 'email,public_profile';
+                
+                // 构建Facebook授权URL
+                const facebookAuthUrl = `https://www.facebook.com/v13.0/dialog/oauth?client_id=${appid}&redirect_uri=${redirect_uri}&state=${state}&response_type=${response_type}&scope=${scope}`;
+                
+                // 记录state到localStorage，用于后续验证
+                localStorage.setItem('facebook_oauth_state', state);
+                
+                // 跳转到Facebook授权页面
+                window.location.href = facebookAuthUrl;
+            });
+            
+            // Google登录按钮点击事件
+            document.querySelector('.social-button.google').addEventListener('click', function() {
+                // Google开放平台授权URL（使用测试参数，实际应用需替换为真实appid）
+                // 在实际项目中，需要在Google开发者控制台(console.cloud.google.com)注册应用获取appid
+                const appid = '1234567890123456.apps.googleusercontent.com'; // 示例appid，仅用于演示
+                const redirect_uri = encodeURIComponent('http://localhost:8080/login.html'); // 授权回调地址
+                const response_type = 'code';
+                const state = 'google_login_' + Date.now(); // 防止CSRF攻击的随机字符串
+                const scope = 'openid email profile';
+                
+                // 构建Google授权URL
+                const googleAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${appid}&redirect_uri=${redirect_uri}&state=${state}&response_type=${response_type}&scope=${scope}`;
+                
+                // 记录state到localStorage，用于后续验证
+                localStorage.setItem('google_oauth_state', state);
+                
+                // 跳转到Google授权页面
+                window.location.href = googleAuthUrl;
+            });
+            
+            // 检查URL中是否有第三方登录回调的code参数
+            function checkOAuthCallback() {
+                const urlParams = new URLSearchParams(window.location.search);
+                const code = urlParams.get('code');
+                const state = urlParams.get('state');
+                
+                if (code && state) {
+                    // 判断是哪种登录方式的回调
+                    if (state.startsWith('qq_login_')) {
+                        // QQ登录回调处理
+                        const savedState = localStorage.getItem('qq_oauth_state');
+                        if (state === savedState) {
+                            const successMessage = document.getElementById('successMessage');
+                            successMessage.textContent = 'QQ授权成功，正在处理登录...';
+                            successMessage.style.display = 'block';
+                            
+                            // 实际项目中，这里应该将code发送到后端服务器进行处理
+                            // 模拟后端处理
+                            setTimeout(() => {
+                                alert('QQ登录成功，即将跳转到首页');
+                                window.location.href = 'index.html';
+                            }, 2000);
+                        }
+                    } else if (state.startsWith('weixin_login_')) {
+                        // 微信登录回调处理
+                        const savedState = localStorage.getItem('weixin_oauth_state');
+                        if (state === savedState) {
+                            const successMessage = document.getElementById('successMessage');
+                            successMessage.textContent = '微信授权成功，正在处理登录...';
+                            successMessage.style.display = 'block';
+                            
+                            // 实际项目中，这里应该将code发送到后端服务器进行处理
+                            // 模拟后端处理
+                            setTimeout(() => {
+                                alert('微信登录成功，即将跳转到首页');
+                                window.location.href = 'index.html';
+                            }, 2000);
+                        }
+                    } else if (state.startsWith('weibo_login_')) {
+                        // 微博登录回调处理
+                        const savedState = localStorage.getItem('weibo_oauth_state');
+                        if (state === savedState) {
+                            const successMessage = document.getElementById('successMessage');
+                            successMessage.textContent = '微博授权成功，正在处理登录...';
+                            successMessage.style.display = 'block';
+                            
+                            // 实际项目中，这里应该将code发送到后端服务器进行处理
+                            // 模拟后端处理
+                            setTimeout(() => {
+                                alert('微博登录成功，即将跳转到首页');
+                                window.location.href = 'index.html';
+                            }, 2000);
+                        }
+                    } else if (state.startsWith('facebook_login_')) {
+                        // Facebook登录回调处理
+                        const savedState = localStorage.getItem('facebook_oauth_state');
+                        if (state === savedState) {
+                            const successMessage = document.getElementById('successMessage');
+                            successMessage.textContent = 'Facebook授权成功，正在处理登录...';
+                            successMessage.style.display = 'block';
+                            
+                            // 实际项目中，这里应该将code发送到后端服务器进行处理
+                            // 模拟后端处理
+                            setTimeout(() => {
+                                alert('Facebook登录成功，即将跳转到首页');
+                                window.location.href = 'index.html';
+                            }, 2000);
+                        }
+                    } else if (state.startsWith('google_login_')) {
+                        // Google登录回调处理
+                        const savedState = localStorage.getItem('google_oauth_state');
+                        if (state === savedState) {
+                            const successMessage = document.getElementById('successMessage');
+                            successMessage.textContent = 'Google授权成功，正在处理登录...';
+                            successMessage.style.display = 'block';
+                            
+                            // 实际项目中，这里应该将code发送到后端服务器进行处理
+                            // 模拟后端处理
+                            setTimeout(() => {
+                                alert('Google登录成功，即将跳转到首页');
+                                window.location.href = 'index.html';
+                            }, 2000);
+                        }
+                    }
+                }
+            }
+            
+            // 检查第三方登录回调
+            checkOAuthCallback();
+            
+            // 表单处理
+            const loginForm = document.getElementById('loginForm');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            const loginButton = loginForm.querySelector('.login-button');
+            
+            // 显示错误消息
+            function showError(message) {
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+                successMessage.style.display = 'none';
+            }
+            
+            // 显示成功消息
+            function showSuccess(message) {
+                successMessage.textContent = message;
+                successMessage.style.display = 'block';
+                errorMessage.style.display = 'none';
+            }
+            
+            // 隐藏所有消息
+            function hideMessages() {
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'none';
+            }
+            
+            // 表单输入事件处理 - 隐藏错误消息
+            loginForm.querySelectorAll('input').forEach(input => {
+                input.addEventListener('input', hideMessages);
+            });
+            
+            // 表单提交事件
+            loginForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                
+                // 获取表单数据
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value;
+                const rememberMe = document.getElementById('rememberMe').checked;
+                
+                // 表单验证
+                if (!username) {
+                    showError('请输入用户名');
+                    return;
+                }
+                
+                if (!password) {
+                    showError('请输入密码');
+                    return;
+                }
+                
+                // 显示加载状态
+                loginButton.disabled = true;
+                loginButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 登录中...';
+                
+                // 构建请求数据
+                const loginData = {
+                    username: username,
+                    password: password,
+                    rememberMe: rememberMe
+                };
+                
+                // 这里是与数据库对接的关键部分
+                console.log('登录数据:', loginData);
+                
+                // 使用fetch API调用后端登录接口
+                fetch('http://localhost:3000/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify(loginData)
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('网络响应异常');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        showSuccess('登录成功，正在跳转...');
+                        // 存储用户信息到localStorage或sessionStorage
+                        const userData = {
+                            username: data.username || username,
+                            token: data.token,
+                            role: data.role || 'user'
+                        };
+                        
+                        if (rememberMe) {
+                            localStorage.setItem('user', JSON.stringify(userData));
+                        } else {
+                            sessionStorage.setItem('user', JSON.stringify(userData));
+                        }
+                        
+                        // 跳转到首页或用户中心
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 1500);
+                    } else {
+                        showError(data.message || '登录失败，请检查用户名和密码');
+                    }
+                })
+                .catch(error => {
+                    showError('登录失败，请稍后重试');
+                    console.error('登录错误:', error);
+                })
+                .finally(() => {
+                    loginButton.disabled = false;
+                    loginButton.innerHTML = '登录';
+                });
+            });
+            
+            // 社交登录按钮事件（已全部实现）
+            document.querySelectorAll('.social-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    // 所有社交登录按钮都已实现，此事件监听器可以移除或保留作为后备
+                    const provider = this.classList[1]; // 获取社交平台名称
+                    console.log(`使用${provider}登录`);
+                    // 实际应用中，这里应该跳转到相应的社交登录页面或触发OAuth流程
+                    // showError('社交登录功能暂未实现');
+                });
+            });
+            
+            // 忘记密码链接
+            document.querySelector('.forgot-password').addEventListener('click', function(event) {
+                event.preventDefault();
+                showError('忘记密码功能暂未实现');
+            });
+            
+            // 注册链接
+            document.querySelector('.register-link a').addEventListener('click', function(event) {
+                // 允许默认行为，跳转到注册页面
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG图片测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .test-container {
+            border: 2px solid blue;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+        .test-title {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>SVG图片加载测试</h1>
+    
+    <!-- 测试1: 直接引用 -->
+    <div class="test-container">
+        <h2 class="test-title">测试1: 直接路径引用</h2>
+        <img src="assets/images/ai-article.svg" width="200" height="200" alt="AI图片">
+        <p>路径: assets/images/ai-article.svg</p>
+    </div>
+    
+    <!-- 测试2: 绝对路径 -->
+    <div class="test-container">
+        <h2 class="test-title">测试2: 完整相对路径</h2>
+        <img src="./assets/images/ai-article.svg" width="200" height="200" alt="AI图片">
+        <p>路径: ./assets/images/ai-article.svg</p>
+    </div>
+    
+    <!-- 测试3: 不同图片 -->
+    <div class="test-container">
+        <h2 class="test-title">测试3: 不同图片</h2>
+        <img src="assets/images/tech-trends.svg" width="200" height="200" alt="科技趋势图片">
+        <p>路径: assets/images/tech-trends.svg</p>
+    </div>
+    
+    <!-- 目录结构 -->
+    <h2>目录结构</h2>
+    <pre>
+www/
+├── assets/
+│   └── images/
+│       ├── ai-article.svg
+│       ├── tech-trends.svg
+│       └── 其他SVG文件
+└── svg-test.html
+    </pre>
+    
+    <script>
+        // 检查图片加载状态
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            images.forEach((img, index) => {
+                img.onload = function() {
+                    console.log(`图片 ${index + 1} 加载成功: ${img.src}`);
+                    img.style.border = '2px solid green';
+                };
+                img.onerror = function() {
+                    console.error(`图片 ${index + 1} 加载失败: ${img.src}`);
+                    img.style.border = '2px solid red';
+                    const p = img.nextElementSibling;
+                    p.textContent += ' (加载失败)';
+                    p.style.color = 'red';
+                };
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - MiniBlog</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 关于页面特定样式 */
+        .about-page {
+            padding: 40px 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .page-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 关于我们介绍 */
+        .about-intro {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 60px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-intro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 100%;
+            background-color: var(--primary-color);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .about-text .highlight {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 使命与愿景 */
+        .mission-vision {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 60px;
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-vision::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('assets/images/pattern.png') repeat;
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .mission-vision-container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .mission,
+        .vision {
+            text-align: center;
+        }
+
+        .mission-icon,
+        .vision-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 30px;
+        }
+
+        .mission h3,
+        .vision h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .mission p,
+        .vision p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        /* 团队成员 */
+        .team-section {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 60px;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 5px solid var(--white);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .team-member:hover .member-avatar img {
+            transform: scale(1.1);
+        }
+
+        .member-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .member-role {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .member-bio {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .member-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            background-color: var(--white);
+            color: var(--secondary-color);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .member-social a:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* 发展历程 */
+        .timeline {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 60px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-items {
+            position: relative;
+            margin-top: 40px;
+        }
+
+        .timeline-items::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            background-color: var(--primary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: calc(50% - 50px);
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .timeline-date {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .timeline-year {
+            font-size: 1.2rem;
+        }
+
+        .timeline-month {
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .timeline-description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* 我们的优势 */
+        .features {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 60px;
+            margin-bottom: 60px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            text-align: center;
+            transition: var(--transition);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            background-color: var(--light-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 20px;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* 数据统计 */
+        .stats {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 60px;
+            margin-bottom: 60px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item {
+            position: relative;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .stat-title {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 联系我们 */
+        .contact-section {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 60px;
+            margin-bottom: 60px;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .contact-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-gray);
+            color: var(--secondary-color);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .contact-social a:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .contact-form h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--light-gray);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(65, 184, 131, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .timeline-items::before {
+                left: 40px;
+            }
+
+            .timeline-item {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                margin-left: 90px;
+            }
+
+            .timeline-content {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+
+            .timeline-date {
+                left: 0;
+                top: 0;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .about-intro,
+            .mission-vision,
+            .team-section,
+            .timeline,
+            .features,
+            .stats,
+            .contact-section {
+                padding: 40px;
+            }
+
+            .about-content,
+            .mission-vision-container,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .about-text h2,
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-page {
+                padding: 30px 0;
+            }
+
+            .page-header {
+                margin-bottom: 40px;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .page-subtitle {
+                font-size: 1rem;
+            }
+
+            .about-intro,
+            .mission-vision,
+            .team-section,
+            .timeline,
+            .features,
+            .stats,
+            .contact-section {
+                padding: 30px;
+            }
+
+            .timeline-item {
+                margin-left: 80px;
+            }
+
+            .timeline-date {
+                width: 70px;
+                height: 70px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-title {
+                font-size: 1.6rem;
+            }
+
+            .about-intro,
+            .mission-vision,
+            .team-section,
+            .timeline,
+            .features,
+            .stats,
+            .contact-section {
+                padding: 20px;
+            }
+
+            .about-text h2,
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .timeline-items::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                margin-left: 70px;
+            }
+
+            .timeline-date {
+                width: 60px;
+                height: 60px;
+            }
+
+            .timeline-year {
+                font-size: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-members,
+            .features-grid {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">MiniBlog</a>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="index.html" class="nav-link">首页</a></li>
+                        <li class="nav-item"><a href="categories.html" class="nav-link">分类</a></li>
+                        <li class="nav-item"><a href="tags.html" class="nav-link">标签</a></li>
+                        <li class="nav-item"><a href="about.html" class="nav-link active">关于</a></li>
+                        <li class="nav-item"><a href="login.html" class="nav-link login-button"><i class="fas fa-user"></i> 登录</a></li>
+                    </ul>
+                </nav>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索文章...">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </div>
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 移动端菜单 -->
+    <div class="mobile-menu">
+        <div class="mobile-menu-content">
+            <div class="mobile-menu-header">
+                <span class="logo">MiniBlog</span>
+                <button class="close-menu-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <ul class="mobile-nav-list">
+                <li class="mobile-nav-item"><a href="index.html" class="mobile-nav-link">首页</a></li>
+                <li class="mobile-nav-item"><a href="categories.html" class="mobile-nav-link">分类</a></li>
+                <li class="mobile-nav-item"><a href="tags.html" class="mobile-nav-link">标签</a></li>
+                <li class="mobile-nav-item"><a href="about.html" class="mobile-nav-link">关于</a></li>
+                <li class="mobile-nav-item"><a href="login.html" class="mobile-nav-link mobile-login-button"><i class="fas fa-user"></i> 登录</a></li>
+            </ul>
+            <div class="mobile-search-box">
+                <input type="text" placeholder="搜索文章...">
+                <button type="submit"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主要内容 -->
+    <main class="main">
+        <div class="container">
+            <!-- 页面头部 -->
+            <div class="page-header">
+                <h1 class="page-title">关于我们</h1>
+                <p class="page-subtitle">了解MiniBlog的故事、使命、愿景以及我们的团队成员。我们致力于为读者提供高质量的内容和有价值的见解。</p>
+            </div>
+
+            <!-- 关于我们介绍 -->
+            <div class="about-intro">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>我们的故事</h2>
+                        <p>MiniBlog成立于2018年，是一个专注于分享知识、观点和经验的内容平台。我们的团队由一群热爱写作、关注时事、乐于分享的专业人士组成。</p>
+                        <p>自成立以来，我们始终坚持<span class="highlight">高质量内容</span>的创作理念，涵盖科技、生活方式、财经、健康、旅行等多个领域，旨在为读者提供有深度、有价值的信息和见解。</p>
+                        <p>我们相信知识的力量，通过分享优质内容，我们希望能够帮助读者拓展视野、获取信息、提升自我，共同成长和进步。</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="assets/images/about-us.svg" alt="关于我们" loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 使命与愿景 -->
+            <div class="mission-vision">
+                <div class="mission-vision-container">
+                    <div class="mission">
+                        <div class="mission-icon"><i class="fas fa-bullseye"></i></div>
+                        <h3>我们的使命</h3>
+                        <p>通过提供高质量、有深度的内容，赋能读者，帮助他们获取知识、拓展视野、提升生活品质。我们致力于成为读者信赖的信息来源和知识分享平台。</p>
+                    </div>
+                    <div class="vision">
+                        <div class="vision-icon"><i class="fas fa-eye"></i></div>
+                        <h3>我们的愿景</h3>
+                        <p>成为领先的内容创作和分享平台，连接全球创作者和读者，构建一个充满知识、思想和创意的社区，共同推动社会的进步和发展。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 团队成员 -->
+            <div class="team-section">
+                <h2 class="section-title">我们的团队</h2>
+                <div class="team-members">
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="assets/images/team-avatar1.svg" alt="张明" loading="lazy">
+                        </div>
+                        <h3 class="member-name">张明</h3>
+                        <p class="member-role">创始人 & CEO</p>
+                        <p class="member-bio">拥有10年互联网行业经验，曾任职于多家知名科技公司，对内容创作和用户体验有深刻理解。</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-weibo"></i></a>
+                            <a href="#"><i class="fab fa-weixin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="assets/images/team-avatar2.svg" alt="李华" loading="lazy">
+                        </div>
+                        <h3 class="member-name">李华</h3>
+                        <p class="member-role">内容总监</p>
+                        <p class="member-bio">资深媒体人，曾在多家主流媒体担任编辑，擅长内容策划和质量把控，对行业趋势有敏锐的洞察力。</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-weibo"></i></a>
+                            <a href="#"><i class="fab fa-weixin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="assets/images/team-avatar3.svg" alt="王芳" loading="lazy">
+                        </div>
+                        <h3 class="member-name">王芳</h3>
+                        <p class="member-role">技术总监</p>
+                        <p class="member-bio">全栈工程师，拥有丰富的网站开发和系统架构经验，负责MiniBlog的技术架构和产品开发。</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-weibo"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <img src="assets/images/team-avatar4.svg" alt="赵强" loading="lazy">
+                        </div>
+                        <h3 class="member-name">赵强</h3>
+                        <p class="member-role">市场总监</p>
+                        <p class="member-bio">市场营销专家，擅长品牌建设和用户增长策略，负责MiniBlog的市场推广和用户获取。</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-weibo"></i></a>
+                            <a href="#"><i class="fab fa-weixin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 发展历程 -->
+            <div class="timeline">
+                <h2 class="section-title">发展历程</h2>
+                <div class="timeline-items">
+                    <div class="timeline-item">
+                        <div class="timeline-date">
+                            <span class="timeline-year">2018</span>
+                            <span class="timeline-month">03月</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">MiniBlog成立</h3>
+                            <p class="timeline-description">MiniBlog正式成立，开始为读者提供科技领域的优质内容。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">
+                            <span class="timeline-year">2019</span>
+                            <span class="timeline-month">06月</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">内容领域扩展</h3>
+                            <p class="timeline-description">开始扩展内容领域，增加了生活方式、财经等多个分类。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">
+                            <span class="timeline-year">2020</span>
+                            <span class="timeline-month">09月</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">移动应用发布</h3>
+                            <p class="timeline-description">推出MiniBlog移动应用，为用户提供更好的移动端阅读体验。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">
+                            <span class="timeline-year">2021</span>
+                            <span class="timeline-month">12月</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">月访问量突破100万</h3>
+                            <p class="timeline-description">网站月访问量突破100万，成为受欢迎的内容平台之一。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">
+                            <span class="timeline-year">2022</span>
+                            <span class="timeline-month">08月</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">内容创作者计划启动</h3>
+                            <p class="timeline-description">启动内容创作者计划，邀请更多优质作者加入MiniBlog。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">
+                            <span class="timeline-year">2023</span>
+                            <span class="timeline-month">05月</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-title">网站全新改版</h3>
+                            <p class="timeline-description">网站进行全新改版，提升用户体验和内容呈现效果。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 我们的优势 -->
+            <div class="features">
+                <h2 class="section-title">我们的优势</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-star"></i></div>
+                        <h3 class="feature-title">高质量内容</h3>
+                        <p class="feature-description">我们严格把控内容质量，确保每一篇文章都具有专业性、准确性和实用性。</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-users"></i></div>
+                        <h3 class="feature-title">专业团队</h3>
+                        <p class="feature-description">我们拥有一支专业的团队，包括编辑、作者和技术人员，确保内容的质量和平台的稳定性。</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-vector-square"></i></div>
+                        <h3 class="feature-title">多样化内容</h3>
+                        <p class="feature-description">我们涵盖多个领域的内容，包括科技、生活方式、财经、健康、旅行等，满足不同读者的需求。</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-user-check"></i></div>
+                        <h3 class="feature-title">用户体验</h3>
+                        <p class="feature-description">我们注重用户体验，不断优化网站设计和功能，为读者提供流畅、舒适的阅读环境。</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                        <h3 class="feature-title">创新思维</h3>
+                        <p class="feature-description">我们保持创新思维，不断探索新的内容形式和传播方式，为读者带来新鲜的体验。</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                        <h3 class="feature-title">社区建设</h3>
+                        <p class="feature-description">我们致力于构建活跃的读者社区，鼓励交流和分享，形成良好的互动氛围。</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 数据统计 -->
+            <div class="stats">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">356</div>
+                        <div class="stat-title">文章总数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">124K</div>
+                        <div class="stat-title">月访问量</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">56</div>
+                        <div class="stat-title">内容创作者</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15</div>
+                        <div class="stat-title">内容分类</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">142</div>
+                        <div class="stat-title">标签总数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">25K</div>
+                        <div class="stat-title">社区成员</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 联系我们 -->
+            <div class="contact-section">
+                <h2 class="section-title">联系我们</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>联系方式</h3>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                                <div>contact@miniblog.com</div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                                <div>+86 123 4567 8910</div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <div>北京市朝阳区科技园A座</div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                                <div>周一至周五 9:00-18:00</div>
+                            </div>
+                        </div>
+                        <div class="contact-social">
+                            <a href="#"><i class="fab fa-weibo"></i></a>
+                            <a href="#"><i class="fab fa-weixin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>发送消息</h3>
+                        <form>
+                            <div class="form-group">
+                                <label for="name">姓名</label>
+                                <input type="text" id="name" class="form-control" placeholder="请输入您的姓名">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">邮箱</label>
+                                <input type="email" id="email" class="form-control" placeholder="请输入您的邮箱">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">主题</label>
+                                <input type="text" id="subject" class="form-control" placeholder="请输入消息主题">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">消息</label>
+                                <textarea id="message" class="form-control" placeholder="请输入您的消息内容"></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">发送消息</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">MiniBlog</div>
+                    <p class="footer-description">分享想法，连接世界。MiniBlog致力于为读者提供高质量的内容和有价值的见解。</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">快速链接</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="categories.html">分类</a></li>
+                        <li><a href="tags.html">标签</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="contact.html">联系方式</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">热门分类</h4>
+                    <ul class="footer-links">
+                        <li><a href="category-tech.html">科技</a></li>
+                        <li><a href="category-lifestyle.html">生活方式</a></li>
+                        <li><a href="category-finance.html">财经</a></li>
+                        <li><a href="category-health.html">健康</a></li>
+                        <li><a href="category-travel.html">旅行</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-title">联系我们</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope"></i> contact@miniblog.com</li>
+                        <li><i class="fas fa-phone"></i> +86 123 4567 8910</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 北京市朝阳区科技园A座</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">© 2023 MiniBlog. 保留所有权利。</p>
+                <div class="footer-terms">
+                    <a href="terms.html">使用条款</a>
+                    <a href="privacy.html">隐私政策</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

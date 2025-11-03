@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片墙 - MiniBlog</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* 顶部导航栏 */
+        .navbar {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4a90e2;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #4a90e2;
+        }
+        
+        /* 主要内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: #333;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* 图片墙样式 */
+        .image-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+        
+        .image-item {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .image-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .image-container {
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-item:hover .image-container img {
+            transform: scale(1.05);
+        }
+        
+        .image-caption {
+            padding: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 500;
+            background-color: #fafafa;
+        }
+        
+        /* 分页控件 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 2rem;
+        }
+        
+        .page-btn {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            background-color: #fff;
+            color: #333;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .page-btn:hover:not(.active) {
+            background-color: #f8f9fa;
+            border-color: #4a90e2;
+            color: #4a90e2;
+        }
+        
+        .page-btn.active {
+            background-color: #4a90e2;
+            color: #fff;
+            border-color: #4a90e2;
+        }
+        
+        /* 图片模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 2000;
+            overflow: auto;
+        }
+        
+        .modal-content {
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            margin: 5% auto;
+        }
+        
+        .modal-caption {
+            color: #fff;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .close:hover, .close:focus {
+            color: #bbb;
+            text-decoration: none;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .image-wall {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .navbar-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .image-wall {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 10px;
+            }
+            
+            .image-container img {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">MiniBlog</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="categories.html">分类</a></li>
+                <li><a href="tags.html">标签</a></li>
+                <li><a href="about.html">关于</a></li>
+                <li><a href="contact.html">联系</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- 主要内容区域 -->
+    <div class="container">
+        <h1 class="page-title">图片墙</h1>
+        <p class="subtitle">浏览我们网站中的所有精美SVG图片资源</p>
+        
+        <!-- 图片墙 -->
+        <div class="image-wall" id="imageWall">
+            <!-- 图片项将通过JavaScript动态生成 -->
+        </div>
+        
+        <!-- 分页控件 -->
+        <div class="pagination" id="pagination">
+            <!-- 分页按钮将通过JavaScript动态生成 -->
+        </div>
+    </div>
+    
+    <!-- 图片模态框 -->
+    <div class="modal" id="imageModal">
+        <span class="close" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+    
+    <script>
+        // 图片数据 - 使用网站中现有的SVG图片
+        const images = [
+            { src: 'assets/images/ai-article.svg', caption: '人工智能文章' },
+            { src: 'assets/images/ai-ethics.svg', caption: '人工智能伦理' },
+            { src: 'assets/images/blockchain.svg', caption: '区块链技术' },
+            { src: 'assets/images/cybersecurity.svg', caption: '网络安全' },
+            { src: 'assets/images/finance-article.svg', caption: '金融文章' },
+            { src: 'assets/images/home-office.svg', caption: '家庭办公室' },
+            { src: 'assets/images/machine-learning.svg', caption: '机器学习' },
+            { src: 'assets/images/minimalism-article.svg', caption: '极简主义文章' },
+            { src: 'assets/images/nlp.svg', caption: '自然语言处理' },
+            { src: 'assets/images/remote-work.svg', caption: '远程工作' },
+            { src: 'assets/images/tech-category.svg', caption: '科技分类' },
+            { src: 'assets/images/tech-trends.svg', caption: '科技趋势' },
+            { src: 'assets/images/vr-technology.svg', caption: '虚拟现实技术' },
+            { src: 'assets/images/work-life-balance.svg', caption: '工作生活平衡' },
+            { src: 'assets/images/education-category.svg', caption: '教育分类' },
+            { src: 'assets/images/finance-category.svg', caption: '金融分类' },
+            { src: 'assets/images/health-category.svg', caption: '健康分类' },
+            { src: 'assets/images/lifestyle-category.svg', caption: '生活方式分类' },
+            { src: 'assets/images/travel-category.svg', caption: '旅行分类' },
+            { src: 'assets/images/about-us.svg', caption: '关于我们' },
+            { src: 'assets/images/contact-bg.svg', caption: '联系背景' }
+        ];
+        
+        // 分页配置
+        const itemsPerPage = 8;
+        let currentPage = 1;
+        
+        // DOM元素
+        const imageWall = document.getElementById('imageWall');
+        const pagination = document.getElementById('pagination');
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalCaption = document.getElementById('modalCaption');
+        const closeModal = document.getElementById('closeModal');
+        
+        // 渲染图片墙
+        function renderImageWall(page) {
+            const startIndex = (page - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageImages = images.slice(startIndex, endIndex);
+            
+            imageWall.innerHTML = '';
+            
+            pageImages.forEach(image => {
+                const imageItem = document.createElement('div');
+                imageItem.className = 'image-item';
+                
+                const imageContainer = document.createElement('div');
+                imageContainer.className = 'image-container';
+                
+                const img = document.createElement('img');
+                img.src = image.src;
+                img.alt = image.caption;
+                
+                const caption = document.createElement('div');
+                caption.className = 'image-caption';
+                caption.textContent = image.caption;
+                
+                imageContainer.appendChild(img);
+                imageItem.appendChild(imageContainer);
+                imageItem.appendChild(caption);
+                imageWall.appendChild(imageItem);
+                
+                // 添加点击事件打开模态框
+                imageItem.addEventListener('click', () => {
+                    modal.style.display = 'block';
+                    modalImage.src = image.src;
+                    modalCaption.textContent = image.caption;
+                    document.body.style.overflow = 'hidden'; // 防止背景滚动
+                });
+            });
+        }
+        
+        // 渲染分页控件
+        function renderPagination() {
+            const totalPages = Math.ceil(images.length / itemsPerPage);
+            pagination.innerHTML = '';
+            
+            // 上一页按钮
+            const prevBtn = document.createElement('button');
+            prevBtn.className = 'page-btn';
+            prevBtn.textContent = '上一页';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderImageWall(currentPage);
+                    renderPagination();
+                    scrollToTop();
+                }
+            });
+            pagination.appendChild(prevBtn);
+            
+            // 页码按钮
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.addEventListener('click', () => {
+                    currentPage = i;
+                    renderImageWall(currentPage);
+                    renderPagination();
+                    scrollToTop();
+                });
+                pagination.appendChild(pageBtn);
+            }
+            
+            // 下一页按钮
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'page-btn';
+            nextBtn.textContent = '下一页';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.addEventListener('click', () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderImageWall(currentPage);
+                    renderPagination();
+                    scrollToTop();
+                }
+            });
+            pagination.appendChild(nextBtn);
+        }
+        
+        // 滚动到顶部
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // 关闭模态框
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // 点击模态框外部关闭
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // 按ESC键关闭模态框
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && modal.style.display === 'block') {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // 初始化
+        renderImageWall(currentPage);
+        renderPagination();
+    </script>
+</body>
+</html>
